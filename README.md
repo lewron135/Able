@@ -147,6 +147,27 @@ routes/web.php
 
 ---
 
+## Panduan UI untuk Tim
+
+Buka **http://localhost:8000/ui-kit** untuk melihat semua komponen beserta contoh markup-nya.
+
+```blade
+@extends('layouts.app')
+@section('title', 'Lamaran saya')
+@section('content')
+    <h1>Lamaran saya</h1>
+    @include('partials.form-errors')
+    @include('partials.status-badge', ['status' => $application->status])
+    {{ $applications->links() }}
+@endsection
+```
+
+- Flash message tampil otomatis: `return back()->with('success', 'Profil disimpan.');` (juga `error`, `warning`, `info`).
+- Pakai class yang sudah ada (`btn`, `chip`, `card`, `job-card`, `field`/`input`, `table`, `badge`, …) dan variabel warna (`var(--muted)`), jangan tulis warna hex baru, supaya mode kontras tinggi tetap jalan.
+- Route ditulis di bagian milik masing-masing di `routes/web.php`.
+
+---
+
 ## Konvensi Git
 
 - Branch utama: `main`. Fitur baru dikerjakan di branch `fitur/<nama-fitur>`.

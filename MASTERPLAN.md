@@ -190,8 +190,9 @@ Status: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum
 
 ### Fase 2 — Auth, layout & aksesibilitas
 - ⬜ Register (pilih peran; perusahaan sekaligus mengisi nama perusahaan) + login + logout
-- ⬜ Middleware `role`
-- ⬜ Layout utama, `public/css/app.css` sesuai desain, dan panel aksesibilitas (kontras + ukuran teks, simpan di localStorage)
+- ✅ Middleware `role` (alias sudah terdaftar, belum dipakai di route)
+- ✅ Layout utama, `public/css/app.css` sesuai desain, dan panel aksesibilitas (kontras + ukuran teks, simpan di localStorage)
+- ✅ Partial `form-errors`, `status-badge`, `pagination` + halaman referensi komponen `/ui-kit`
 
 ### Fase 3 — Pelamar
 - ⬜ Daftar lowongan + filter + pagination
