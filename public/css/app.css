@@ -187,6 +187,7 @@ html[data-contrast="high"] .icon--dark { filter: invert(1); }
 .text-muted { color: var(--muted); }
 .text-small { font-size: .875rem; }
 .text-danger { color: var(--danger); }
+.section-gap { margin-top: 2.5rem; }
 
 /* Tumpukan & baris serbaguna */
 .stack { display: flex; flex-direction: column; gap: 1rem; }
@@ -475,6 +476,9 @@ html[data-contrast="high"] .btn--ghost { background: #000; color: #FFF; border-c
 .icon-btn[aria-pressed="true"] { background: #111318; }
 .icon-btn[aria-pressed="true"] img { filter: invert(1); }
 html[data-contrast="high"] .icon-btn { background: #000; border: 2px solid #FFFF00; }
+html[data-contrast="high"] .icon-btn img { filter: invert(1); }
+html[data-contrast="high"] .icon-btn[aria-pressed="true"] { background: #FFFF00; }
+html[data-contrast="high"] .icon-btn[aria-pressed="true"] img { filter: none; }
 
 /* Tautan teks berbobot tebal, mis. "Ubah", "Edit" */
 .link { font-weight: 700; color: var(--ink); background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
@@ -551,7 +555,7 @@ html[data-contrast="high"] .badge { border: 2px solid #FFFF00; color: #FFF; back
 .card > :last-child { margin-bottom: 0; }
 .card--strong { border: 2px solid var(--ink); }
 .card--dark { background: #111318; border-color: #111318; color: #FFFFFF; }
-.card--dark a { color: #FFFFFF; }
+.card--dark a:not(.btn) { color: #FFFFFF; }
 html[data-contrast="high"] .card--dark { background: #000; border-color: #FFFF00; }
 .card__head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
 .card__head h2, .card__head h3 { margin: 0; }
@@ -568,14 +572,6 @@ html[data-contrast="high"] .card__subtle { border: 1px solid #FFFF00; }
 }
 html[data-contrast="high"] .logo-tile { border: 2px solid #FFFF00; }
 
-/* Warna pastel serbaguna: .bg-peach, .bg-mint, ... */
-.bg-peach { background: var(--peach); }
-.bg-mint { background: var(--mint); }
-.bg-lavender { background: var(--lavender); }
-.bg-blue { background: var(--blue); }
-.bg-pink { background: var(--pink); }
-.bg-gray { background: var(--gray); }
-
 /* Kartu statistik (dashboard) */
 .stat {
     padding: 1.125rem 1.25rem;
@@ -585,6 +581,14 @@ html[data-contrast="high"] .logo-tile { border: 2px solid #FFFF00; }
 .stat__label { margin: 0 0 .25rem; font-size: .9375rem; }
 .stat__value { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.2; }
 html[data-contrast="high"] .stat { border: 2px solid #FFFF00; }
+
+/* Warna pastel serbaguna: .bg-peach, .bg-mint, ... */
+.bg-peach { background: var(--peach); }
+.bg-mint { background: var(--mint); }
+.bg-lavender { background: var(--lavender); }
+.bg-blue { background: var(--blue); }
+.bg-pink { background: var(--pink); }
+.bg-gray { background: var(--gray); }
 
 /* Kartu lowongan (Figma: komponen "Job card").
    Ganti warna panel dengan .job-card--peach/mint/lavender/blue/pink/gray,
@@ -791,6 +795,8 @@ html[data-contrast="high"] .pagination span[aria-current] { background: #FFFF00;
     display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch;
 }
 .hero__lead { font-size: 1.25rem; color: var(--muted); }
+.card--dark .hero__lead, .card--dark .text-muted { color: #D1D5DB; }
+html[data-contrast="high"] .card--dark .hero__lead { color: #FFF; }
 
 /* 13. Halaman UI kit ---------------------------------------------------------------- */
 .kit-section { margin-bottom: 2.5rem; }

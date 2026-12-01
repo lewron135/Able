@@ -5,7 +5,7 @@
         @include('partials.status-badge', ['status' => $job->status])           // open, closed
         @include('partials.status-badge', ['status' => $company->is_verified ? 'verified' : 'unverified'])
 
-    Opsional: ['label' => 'Teks lain'] untuk mengganti label bawaan.
+    Opsional: ['badgeLabel' => 'Teks lain'] untuk mengganti label bawaan.
 --}}
 @php
     $badges = [
@@ -21,4 +21,4 @@
     ];
     $status = (string) ($status ?? '');
 @endphp
-<span class="badge badge--{{ $status }}">{{ $label ?? ($badges[$status] ?? \Illuminate\Support\Str::headline($status)) }}</span>
+<span class="badge badge--{{ $status }}">{{ $badgeLabel ?? ($badges[$status] ?? \Illuminate\Support\Str::headline($status)) }}</span>

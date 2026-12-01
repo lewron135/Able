@@ -9,11 +9,11 @@
                @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
         @error('email') <p class="field-error" id="email-error">{{ $message }}</p> @enderror
 
-    Opsional: @include('partials.form-errors', ['bag' => 'login']) untuk named error bag.
+    Opsional: ['bag' => 'login'] untuk named error bag, ['autofocus' => false] agar fokus tidak dipindah.
 --}}
 @php($bag = $errors->getBag($bag ?? 'default'))
 @if ($bag->any())
-    <div class="alert alert--error" id="form-errors" role="alert" tabindex="-1" aria-labelledby="form-errors-title">
+    <div class="alert alert--error" id="form-errors" role="alert" tabindex="-1" @if (($autofocus ?? true) === false) data-autofocus="false" @endif aria-labelledby="form-errors-title">
         <span class="alert__icon" aria-hidden="true">✕</span>
         <div class="alert__body">
             <p id="form-errors-title"><strong>Ada {{ $bag->count() }} isian yang perlu diperbaiki:</strong></p>
