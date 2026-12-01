@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -13,37 +15,114 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    public const ROLE_SEEKER = 'seeker';
+    public const ROLE_EMPLOYER = 'employer';
+    public const ROLE_ADMIN = 'admin';
+
+    public const ROLES = [
+        self::ROLE_SEEKER => 'Pelamar',
+        self::ROLE_EMPLOYER => 'Perusahaan',
+        self::ROLE_ADMIN => 'Admin',
+    ];
+
+    protected $attributes = [
+        'role' => self::ROLE_SEEKER,
+    ];
+
     protected $fillable = [
         'name',
         'email',
         'password',
+        'role',
+        'phone',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // ---- Relasi ----
+
+    public function seekerProfile(): HasOne
+    {
+        return $this->hasOne(SeekerProfile::class);
+    }
+
+    public function company(): HasOne
+    {
+        return $this->hasOne(Company::class);
+    }
+
+    public function experiences(): HasMany
+    {
+        return $this->hasMany(Experience::class)->orderByDesc('start_date');
+    }
+
+    public function educations(): HasMany
+    {
+        return $this->hasMany(Education::class)->orderByDesc('start_year');
+    }
+
+    /** Kebutuhan akomodasi pelamar. */
+    public function accommodations(): BelongsToMany
+    {
+        return $this->belongsToMany(Accommodation::class);
+    }
+
+    public function applications(): HasMany
+    {
+        return $this->hasMany(Application::class);
+    }
+
+    // ---- Helper peran ----
+
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    public function isSeeker(): bool
+    {
+        return $this->role === self::ROLE_SEEKER;
+    }
+
+    public function isEmployer(): bool
+    {
+        return $this->role === self::ROLE_EMPLOYER;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function roleLabel(): string
+    {
+        return self::ROLES[$this->role] ?? $this->role;
+    }
+
+    /** Nama route tujuan setelah login, sesuai peran. */
+    public function homeRoute(): string
+    {
+        return match ($this->role) {
+            self::ROLE_ADMIN => 'admin.dashboard',
+            self::ROLE_EMPLOYER => 'employer.dashboard',
+            default => 'seeker.dashboard',
+        };
+    }
+
+    /** Inisial untuk avatar, mis. "Rani Pratiwi" -> "RP". */
+    public function initials(): string
+    {
+        return initials($this->name);
     }
 }
