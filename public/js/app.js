@@ -115,7 +115,7 @@
 
         // Jika ada ringkasan error form, pindahkan fokus ke sana agar langsung dibacakan
         var errorSummary = document.getElementById('form-errors');
-        if (errorSummary) errorSummary.focus();
+        if (errorSummary && errorSummary.getAttribute('data-autofocus') !== 'false') errorSummary.focus();
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
