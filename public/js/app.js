@@ -1,5 +1,5 @@
 /*
- * [NAMA_APP] — JavaScript kecil untuk panel aksesibilitas (tanpa Vite/npm).
+ * Able — JavaScript kecil untuk panel aksesibilitas (tanpa Vite/npm).
  *
  * File ini dimuat di <head> TANPA defer supaya preferensi (kontras & ukuran teks)
  * langsung dipasang ke <html> sebelum halaman tergambar (tidak berkedip).

@@ -1,6 +1,6 @@
-# Masterplan — [NAMA_APP] (Portal Lowongan Kerja Inklusif)
+# Masterplan — Able (Portal Lowongan Kerja Inklusif)
 
-Dokumen acuan tim untuk membangun [NAMA_APP]: apa yang dibuat, bagaimana strukturnya, urutan pengerjaan, dan pembagian tugas. **Perbarui checklist di bagian 8 setiap kali satu tahap selesai.**
+Dokumen acuan tim untuk membangun Able: apa yang dibuat, bagaimana strukturnya, urutan pengerjaan, dan pembagian tugas. **Perbarui checklist di bagian 8 setiap kali satu tahap selesai.**
 
 ---
 
@@ -11,8 +11,8 @@ Dokumen acuan tim untuk membangun [NAMA_APP]: apa yang dibuat, bagaimana struktu
 | **Masalah** | Penyandang disabilitas sulit tahu kantor mana yang benar-benar siap mengakomodasi mereka. Info fasilitas jarang dicantumkan, dan proses melamar sering tidak aksesibel. |
 | **Solusi** | Portal lowongan yang mewajibkan perusahaan mencantumkan akomodasinya, bisa difilter berdasarkan kebutuhan, dan seluruh antarmukanya aksesibel. |
 | **SDG** | 8 — Pekerjaan Layak dan Pertumbuhan Ekonomi |
-| **Stack** | Laravel 12, PHP 8.2+, Blade, CSS biasa, SQLite/MySQL |
-| **Desain** | [Figma — [NAMA_APP] UI Design](https://www.figma.com/design/0pbxvXlNUU5ItewMrkVU0v) |
+| **Stack** | Laravel 12, PHP 8.2+, Blade, Bootstrap 5.3 + CSS tema (`public/css/app.css`), SQLite/MySQL |
+| **Desain** | [Figma — Able UI Design](https://www.figma.com/design/0pbxvXlNUU5ItewMrkVU0v) |
 
 ### Pengguna
 1. **Pelamar (seeker)**: penyandang disabilitas yang mencari kerja.
