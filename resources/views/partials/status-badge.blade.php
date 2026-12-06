@@ -21,4 +21,4 @@
     ];
     $status = (string) ($status ?? '');
 @endphp
-<span class="badge badge--{{ $status }}">{{ $badgeLabel ?? ($badges[$status] ?? \Illuminate\Support\Str::headline($status)) }}</span>
+<span class="badge rounded-pill badge--{{ $status }}">{{ $badgeLabel ?? ($badges[$status] ?? \Illuminate\Support\Str::headline($status)) }}</span>

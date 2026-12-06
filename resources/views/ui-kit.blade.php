@@ -25,8 +25,8 @@
 
 @section('content')
     <div class="page-head">
-        <h1>UI kit</h1>
-        <p>Referensi komponen untuk tim. Salin markup-nya, jangan tulis CSS baru di halaman. Coba juga tombol <strong>Aksesibilitas</strong> di header untuk melihat kontras tinggi dan ukuran teks A++.</p>
+        <h1>UI kit (Bootstrap 5.3 + Tema Able)</h1>
+        <p>Referensi komponen untuk tim Able. Project ini memakai <strong>Bootstrap 5.3</strong> yang sudah dikustomisasi di <code>public/css/app.css</code>. Kamu bisa memakai grid/komponen Bootstrap (<code>row g-3</code>, <code>col-lg-*</code>, <code>form-control</code>, <code>form-select</code>, <code>btn</code>, <code>table</code>) maupun class tema Able. Coba juga tombol <strong>Aksesibilitas</strong> di header untuk melihat kontras tinggi dan ukuran teks A++.</p>
     </div>
 
     <nav class="card" aria-label="Isi halaman UI kit">
@@ -67,24 +67,24 @@
     {{-- Tombol --}}
     <section class="kit-section" id="tombol" aria-labelledby="h-tombol">
         <h2 id="h-tombol">Tombol</h2>
-        <div class="card stack">
-            <div class="row">
-                <button type="button" class="btn">Primary</button>
-                <button type="button" class="btn btn--secondary">Secondary</button>
-                <button type="button" class="btn btn--sky">Sky</button>
-                <button type="button" class="btn btn--danger">Tolak</button>
-                <button type="button" class="btn btn--ghost">Ghost</button>
-                <button type="button" class="btn btn--lg">Besar</button>
-                <button type="button" class="btn" disabled>Nonaktif</button>
+        <div class="card d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="btn btn-dark">Primary</button>
+                <button type="button" class="btn btn--secondary btn-outline-dark">Secondary</button>
+                <button type="button" class="btn btn--sky btn-info">Sky</button>
+                <button type="button" class="btn btn--danger btn-outline-danger">Tolak</button>
+                <button type="button" class="btn btn--ghost btn-link">Ghost</button>
+                <button type="button" class="btn btn-dark btn-lg btn--lg">Besar</button>
+                <button type="button" class="btn btn-dark" disabled>Nonaktif</button>
                 <button type="button" class="icon-btn" aria-label="Simpan lowongan" aria-pressed="false">
                     <img src="{{ asset('img/icons/bookmark.svg') }}" width="18" height="18" alt="">
                 </button>
                 <a class="link" href="#tombol">Tautan tebal</a>
                 <a class="link link--danger" href="#tombol">Hapus</a>
             </div>
-<pre class="kit-code"><code>&lt;a class="btn" href="..."&gt;Detail&lt;/a&gt;
-&lt;button type="submit" class="btn btn--secondary"&gt;Batal&lt;/button&gt;
-&lt;button class="btn btn--sky"&gt;Tambah&lt;/button&gt;   &lt;button class="btn btn--danger"&gt;Tolak&lt;/button&gt;
+<pre class="kit-code"><code>&lt;a class="btn btn-dark" href="..."&gt;Detail&lt;/a&gt;
+&lt;button type="submit" class="btn btn--secondary btn-outline-dark"&gt;Batal&lt;/button&gt;
+&lt;button class="btn btn--sky btn-info"&gt;Tambah&lt;/button&gt;   &lt;button class="btn btn--danger btn-outline-danger"&gt;Tolak&lt;/button&gt;
 &lt;!-- tombol ikon wajib punya aria-label --&gt;
 &lt;button class="icon-btn" aria-label="Simpan lowongan"&gt;&lt;img src="/img/icons/bookmark.svg" alt=""&gt;&lt;/button&gt;</code></pre>
         </div>
@@ -265,75 +265,77 @@ Layout: .layout-sidebar (260px + isi), .layout-aside (isi + 340px), .grid-cards,
     {{-- Form --}}
     <section class="kit-section" id="form" aria-labelledby="h-form">
         <h2 id="h-form">Form</h2>
-        <div class="card stack">
-            <p class="text-muted" style="margin: 0;">Contoh di bawah sengaja menampilkan error validasi.</p>
+        <div class="card d-flex flex-column gap-3">
+            <p class="text-muted mb-0">Contoh di bawah sengaja menampilkan error validasi (mendukung class Bootstrap <code>.form-control</code>, <code>.form-select</code>, <code>.is-invalid</code>, <code>.invalid-feedback</code>).</p>
             @include('partials.form-errors', ['errors' => $demoErrors, 'autofocus' => false])
 
             <form class="form" action="#" method="POST" onsubmit="return false;" novalidate>
-                <div class="form-grid">
-                    <div class="field">
-                        <label class="label" for="demo_name">Nama lengkap</label>
-                        <input class="input" type="text" id="demo_name" name="demo_name" value="Rani Pratiwi" autocomplete="name">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6 field">
+                        <label class="form-label label" for="demo_name">Nama lengkap</label>
+                        <input class="form-control input" type="text" id="demo_name" name="demo_name" value="Rani Pratiwi" autocomplete="name">
                     </div>
 
-                    <div class="field">
-                        <label class="label" for="demo_email">Email <span class="required" aria-hidden="true">*</span></label>
-                        <input class="input" type="email" id="demo_email" name="demo_email" required aria-invalid="true" aria-describedby="demo_email-error" autocomplete="email">
-                        <p class="field-error" id="demo_email-error">Email wajib diisi.</p>
+                    <div class="col-12 col-md-6 field">
+                        <label class="form-label label" for="demo_email">Email <span class="required" aria-hidden="true">*</span></label>
+                        <input class="form-control input is-invalid" type="email" id="demo_email" name="demo_email" required aria-invalid="true" aria-describedby="demo_email-error" autocomplete="email">
+                        <p class="invalid-feedback field-error" id="demo_email-error">Email wajib diisi.</p>
                     </div>
 
-                    <div class="field">
-                        <label class="label" for="demo_work_type">Tipe kerja</label>
-                        <select class="select" id="demo_work_type" name="demo_work_type">
+                    <div class="col-12 col-md-6 field">
+                        <label class="form-label label" for="demo_work_type">Tipe kerja</label>
+                        <select class="form-select select" id="demo_work_type" name="demo_work_type">
                             @foreach (\App\Models\JobListing::WORK_TYPES as $value => $label)
                                 <option value="{{ $value }}">{{ $label }}</option>
                             @endforeach
                         </select>
                     </div>
 
-                    <div class="field">
-                        <label class="label" for="demo_cv">CV <span class="optional">(PDF/DOC, maks. 5 MB)</span></label>
-                        <input class="input" type="file" id="demo_cv" name="demo_cv" accept=".pdf,.doc,.docx" aria-invalid="true" aria-describedby="demo_cv-hint demo_cv-error">
-                        <p class="hint" id="demo_cv-hint">CV hanya bisa dilihat perusahaan yang kamu lamar.</p>
-                        <p class="field-error" id="demo_cv-error">CV harus berupa file PDF, DOC, atau DOCX maksimal 5 MB.</p>
+                    <div class="col-12 col-md-6 field">
+                        <label class="form-label label" for="demo_cv">CV <span class="optional">(PDF/DOC, maks. 5 MB)</span></label>
+                        <input class="form-control input is-invalid" type="file" id="demo_cv" name="demo_cv" accept=".pdf,.doc,.docx" aria-invalid="true" aria-describedby="demo_cv-hint demo_cv-error">
+                        <p class="form-text hint" id="demo_cv-hint">CV hanya bisa dilihat perusahaan yang kamu lamar.</p>
+                        <p class="invalid-feedback field-error" id="demo_cv-error">CV harus berupa file PDF, DOC, atau DOCX maksimal 5 MB.</p>
                     </div>
 
-                    <div class="field field--full">
-                        <label class="label" for="demo_note">Catatan akomodasi <span class="optional">(opsional)</span></label>
-                        <textarea class="textarea" id="demo_note" name="demo_note" aria-describedby="demo_note-hint"></textarea>
-                        <p class="hint" id="demo_note-hint">Contoh: saya butuh juru bahasa isyarat saat wawancara.</p>
+                    <div class="col-12 field">
+                        <label class="form-label label" for="demo_note">Catatan akomodasi <span class="optional">(opsional)</span></label>
+                        <textarea class="form-control textarea" id="demo_note" name="demo_note" aria-describedby="demo_note-hint"></textarea>
+                        <p class="form-text hint" id="demo_note-hint">Contoh: saya butuh juru bahasa isyarat saat wawancara.</p>
                     </div>
 
-                    <fieldset class="fieldset field--full">
+                    <fieldset class="col-12 fieldset">
                         <legend>Format wawancara</legend>
                         @foreach (\App\Models\Application::INTERVIEW_PREFERENCES as $value => $label)
-                            <label class="check"><input type="radio" name="demo_pref" value="{{ $value }}" @checked($loop->first)> {{ $label }}</label>
+                            <label class="form-check check"><input class="form-check-input" type="radio" name="demo_pref" value="{{ $value }}" @checked($loop->first)> <span class="form-check-label">{{ $label }}</span></label>
                         @endforeach
                     </fieldset>
 
-                    <label class="check field--full"><input type="checkbox" name="demo_share" value="1"> Bagikan info disabilitas &amp; kebutuhan akomodasi ke perusahaan ini</label>
+                    <div class="col-12">
+                        <label class="form-check check"><input class="form-check-input" type="checkbox" name="demo_share" value="1"> <span class="form-check-label">Bagikan info disabilitas &amp; kebutuhan akomodasi ke perusahaan ini</span></label>
+                    </div>
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="btn btn--lg">Kirim lamaran</button>
-                    <a class="btn btn--secondary btn--lg" href="#form">Batal</a>
+                    <button type="submit" class="btn btn-dark btn-lg btn--lg">Kirim lamaran</button>
+                    <a class="btn btn--secondary btn-outline-dark btn-lg btn--lg" href="#form">Batal</a>
                 </div>
             </form>
 <pre class="kit-code"><code>@@include('partials.form-errors')
 &lt;form class="form" method="POST" action="..." enctype="multipart/form-data"&gt;
   @@csrf
-  &lt;div class="form-grid"&gt;
-    &lt;div class="field"&gt;
-      &lt;label class="label" for="email"&gt;Email&lt;/label&gt;
-      &lt;input class="input" type="email" id="email" name="email" value="@{{ old('email') }}"
+  &lt;div class="row g-3"&gt;
+    &lt;div class="col-12 col-md-6 field"&gt;
+      &lt;label class="form-label label" for="email"&gt;Email&lt;/label&gt;
+      &lt;input class="form-control input @@error('email') is-invalid @@enderror" type="email" id="email" name="email" value="@{{ old('email') }}"
              @@error('email') aria-invalid="true" aria-describedby="email-error" @@enderror&gt;
-      @@error('email') &lt;p class="field-error" id="email-error"&gt;@{{ $message }}&lt;/p&gt; @@enderror
+      @@error('email') &lt;p class="invalid-feedback field-error" id="email-error"&gt;@{{ $message }}&lt;/p&gt; @@enderror
     &lt;/div&gt;
-    &lt;div class="field field--full"&gt; ... &lt;/div&gt;   &lt;!-- selebar 2 kolom --&gt;
+    &lt;div class="col-12 field"&gt; ... &lt;/div&gt;   &lt;!-- selebar penuh --&gt;
   &lt;/div&gt;
-  &lt;div class="form-actions"&gt;&lt;button class="btn"&gt;Simpan&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="form-actions"&gt;&lt;button class="btn btn-dark"&gt;Simpan&lt;/button&gt;&lt;/div&gt;
 &lt;/form&gt;
-Class lain: .select, .textarea, .hint, .check (checkbox/radio), fieldset.fieldset, .label .optional</code></pre>
+Class lain: .form-select (.select), .form-control (.textarea), .form-text (.hint), .form-check (.check), fieldset.fieldset</code></pre>
         </div>
     </section>
 
