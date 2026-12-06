@@ -1,6 +1,6 @@
-# [NAMA_APP] — Portal Lowongan Kerja Inklusif
+# Able — Portal Lowongan Kerja Inklusif
 
-[NAMA_APP] adalah platform web portal lowongan kerja yang menghubungkan **penyandang disabilitas** dengan **perusahaan yang menyediakan lingkungan kerja adaptif**. Fokus utamanya:
+Able adalah platform web portal lowongan kerja yang menghubungkan **penyandang disabilitas** dengan **perusahaan yang menyediakan lingkungan kerja adaptif**. Fokus utamanya:
 
 - **Aksesibilitas web**: mode kontras tinggi, pengaturan ukuran teks, navigasi keyboard, dan dukungan screen reader.
 - **Transparansi fasilitas**: setiap lowongan wajib mencantumkan akomodasi yang tersedia, misalnya ramp kursi roda, toilet disabilitas, juru bahasa isyarat, atau perangkat ramah pembaca layar.
@@ -53,10 +53,10 @@ Status pengerjaan tiap fitur ada di [MASTERPLAN.md](MASTERPLAN.md).
 | Bagian | Teknologi |
 |---|---|
 | Backend | Laravel 12 (PHP 8.2+) |
-| Frontend | Blade + CSS biasa (`public/css/app.css`) + sedikit JavaScript, tanpa Vite/npm |
+| Frontend | Blade + Bootstrap 5.3 + CSS tema (`public/css/app.css`) + sedikit JavaScript, tanpa Vite/npm |
 | Database | SQLite (default) atau MySQL |
 | Penyimpanan file | Laravel Storage, disk `local` (CV disimpan privat) |
-| Desain | Figma — [[NAMA_APP] — UI Design](https://www.figma.com/design/0pbxvXlNUU5ItewMrkVU0v) |
+| Desain | Figma — [Able — UI Design](https://www.figma.com/design/0pbxvXlNUU5ItewMrkVU0v) |
 
 ---
 

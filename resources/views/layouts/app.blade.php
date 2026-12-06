@@ -1,5 +1,5 @@
 {{--
-    Layout utama [NAMA_APP].
+    Layout utama Able (Bootstrap 5.3 + tema aksesibel Able).
 
     Pemakaian di halaman:
         @extends('layouts.app')
@@ -16,7 +16,7 @@
 --}}
 @php
     $user = auth()->user();
-    $appName = config('app.name');
+    $appName = config('app.name', 'Able');
 
     // Menu utama per peran. Item hanya muncul kalau route-nya sudah dibuat.
     // [label, nama route, pola routeIs untuk menandai menu aktif]
@@ -36,11 +36,11 @@
     $menu = array_filter($menu, fn ($item) => Route::has($item[1]));
 
     $flashTypes = [
-        'success' => ['role' => 'status', 'icon' => '✓', 'label' => 'Berhasil'],
-        'status'  => ['role' => 'status', 'icon' => '✓', 'label' => 'Info', 'class' => 'success'],
-        'info'    => ['role' => 'status', 'icon' => 'i', 'label' => 'Info'],
-        'warning' => ['role' => 'alert',  'icon' => '!', 'label' => 'Perhatian'],
-        'error'   => ['role' => 'alert',  'icon' => '✕', 'label' => 'Gagal'],
+        'success' => ['role' => 'status', 'icon' => '✓', 'label' => 'Berhasil', 'bs' => 'success'],
+        'status'  => ['role' => 'status', 'icon' => '✓', 'label' => 'Info', 'class' => 'success', 'bs' => 'success'],
+        'info'    => ['role' => 'status', 'icon' => 'i', 'label' => 'Info', 'bs' => 'info'],
+        'warning' => ['role' => 'alert',  'icon' => '!', 'label' => 'Perhatian', 'bs' => 'warning'],
+        'error'   => ['role' => 'alert',  'icon' => '✕', 'label' => 'Gagal', 'bs' => 'danger'],
     ];
 @endphp
 <!DOCTYPE html>
@@ -55,6 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     {{-- Sengaja tanpa defer: memasang preferensi kontras/ukuran teks sebelum halaman tergambar --}}
     <script src="{{ asset('js/app.js') }}"></script>
@@ -65,20 +66,20 @@
 
     <header class="site-header">
         <nav class="navbar" aria-label="Menu utama">
-            <a class="brand" href="{{ url('/') }}">
+            <a class="brand navbar-brand" href="{{ url('/') }}">
                 <span class="brand__mark" aria-hidden="true">{{ mb_substr(trim($appName, '[] '), 0, 1) }}</span>
                 <span>{{ $appName }}</span>
             </a>
 
-            <ul class="nav-menu">
+            <ul class="nav-menu navbar-nav flex-row">
                 @foreach ($menu as [$label, $routeName, $patterns])
-                    <li>
-                        <a href="{{ route($routeName) }}" @if (request()->routeIs(...$patterns)) aria-current="page" @endif>{{ $label }}</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route($routeName) }}" @if (request()->routeIs(...$patterns)) aria-current="page" @endif>{{ $label }}</a>
                     </li>
                 @endforeach
             </ul>
 
-            <div class="nav-actions">
+            <div class="nav-actions d-flex align-items-center">
                 <button type="button" class="btn-nav" id="a11y-toggle" aria-expanded="true" aria-controls="a11y-panel">
                     <img src="{{ asset('img/icons/aksesibilitas.svg') }}" width="20" height="20" alt="" aria-hidden="true">
                     <span class="btn-nav__text">Aksesibilitas</span>
@@ -87,7 +88,7 @@
                 @auth
                     <span class="avatar" title="{{ $user->name }} ({{ $user->roleLabel() }})">
                         <span aria-hidden="true">{{ $user->initials() }}</span>
-                        <span class="sr-only">Masuk sebagai {{ $user->name }}, {{ $user->roleLabel() }}</span>
+                        <span class="sr-only visually-hidden">Masuk sebagai {{ $user->name }}, {{ $user->roleLabel() }}</span>
                     </span>
                     @if (Route::has('logout'))
                         <form method="POST" action="{{ route('logout') }}">
@@ -121,13 +122,13 @@
             <fieldset class="a11y-panel__group">
                 <legend>Ukuran teks</legend>
                 <button type="button" class="size-btn" data-size="normal" aria-pressed="true">
-                    <span aria-hidden="true">A</span><span class="sr-only">Ukuran teks normal</span>
+                    <span aria-hidden="true">A</span><span class="sr-only visually-hidden">Ukuran teks normal</span>
                 </button>
                 <button type="button" class="size-btn" data-size="large" aria-pressed="false">
-                    <span aria-hidden="true">A+</span><span class="sr-only">Ukuran teks besar</span>
+                    <span aria-hidden="true">A+</span><span class="sr-only visually-hidden">Ukuran teks besar</span>
                 </button>
                 <button type="button" class="size-btn" data-size="xlarge" aria-pressed="false">
-                    <span aria-hidden="true">A++</span><span class="sr-only">Ukuran teks sangat besar</span>
+                    <span aria-hidden="true">A++</span><span class="sr-only visually-hidden">Ukuran teks sangat besar</span>
                 </button>
             </fieldset>
 
@@ -138,7 +139,7 @@
 
             <p class="a11y-panel__note">Semua fitur bisa dipakai dengan keyboard dan pembaca layar.</p>
         </div>
-        <p class="sr-only" id="a11y-live" role="status" aria-live="polite"></p>
+        <p class="sr-only visually-hidden" id="a11y-live" role="status" aria-live="polite"></p>
     </section>
 
     <main id="konten" class="main" tabindex="-1">
@@ -146,10 +147,10 @@
             <div class="flash-area">
                 @foreach ($flashTypes as $key => $cfg)
                     @if (session($key))
-                        <div class="alert alert--{{ $cfg['class'] ?? $key }}" role="{{ $cfg['role'] }}">
+                        <div class="alert alert--{{ $cfg['class'] ?? $key }} alert-{{ $cfg['bs'] }}" role="{{ $cfg['role'] }}">
                             <span class="alert__icon" aria-hidden="true">{{ $cfg['icon'] }}</span>
                             <div class="alert__body">
-                                <span class="sr-only">{{ $cfg['label'] }}:</span>
+                                <span class="sr-only visually-hidden">{{ $cfg['label'] }}:</span>
                                 {{ session($key) }}
                             </div>
                         </div>
@@ -167,6 +168,7 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     @stack('scripts')
 </body>
 </html>

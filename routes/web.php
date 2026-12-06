@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Route [NAMA_APP]
+| Route Able
 |--------------------------------------------------------------------------
 | Daftar lengkap route ada di MASTERPLAN.md bagian 4.2.
 | Setiap anggota menulis route-nya HANYA di bagian miliknya, supaya
