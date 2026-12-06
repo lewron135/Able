@@ -1,6 +1,8 @@
 <?php
 
-use App\Models\Accommodation;
+use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\JobController;
+use App\Http\Controllers\Seeker\DashboardController as SeekerDashboardController;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Route;
 
@@ -15,14 +17,6 @@ use Illuminate\Support\Facades\Route;
 */
 
 // ===== FONDASI (Ganesha) ===================================================
-
-// Halaman sambutan sementara.
-// Josep: hapus route ini setelah route jobs.index (GET /) di bagian PELAMAR dibuat.
-Route::get('/', function () {
-    return view('home', [
-        'accommodations' => Accommodation::orderBy('name')->get(),
-    ]);
-})->name('home');
 
 // Referensi komponen UI untuk tim (boleh dihapus sebelum pengumpulan).
 Route::get('/ui-kit', function () {
@@ -44,12 +38,18 @@ Route::get('/ui-kit', function () {
 
 
 // ===== PELAMAR (Josep) — publik + role:seeker ==============================
-// GET  /                                 -> jobs.index
-// GET  /lowongan/{jobListing}            -> jobs.show
-// POST /lowongan/{jobListing}/lamar      -> applications.store
-// GET  /pelamar/dashboard                -> seeker.dashboard
-// DELETE /pelamar/lamaran/{application}  -> applications.destroy
-// GET  /lamaran/{application}/cv         -> applications.cv (pelamar pemilik / perusahaan pemilik lowongan)
+Route::get('/', [JobController::class, 'index'])->name('jobs.index');
+Route::get('/lowongan/{jobListing}', [JobController::class, 'show'])->name('jobs.show');
+
+Route::middleware(['auth', 'role:seeker'])->group(function () {
+    Route::post('/lowongan/{jobListing}/lamar', [ApplicationController::class, 'store'])->name('applications.store');
+    Route::get('/pelamar/dashboard', [SeekerDashboardController::class, 'index'])->name('seeker.dashboard');
+    Route::delete('/pelamar/lamaran/{application}', [ApplicationController::class, 'destroy'])->name('applications.destroy');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/lamaran/{application}/cv', [ApplicationController::class, 'cv'])->name('applications.cv');
+});
 
 
 // ===== PERUSAHAAN (Jason) — role:employer ==================================
