@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AccommodationSeeder::class,
             CategorySeeder::class,
-            // DemoDataSeeder::class, // TODO (Rizki): akun demo, perusahaan, lowongan, lamaran
+            DemoDataSeeder::class,
         ]);
     }
 }

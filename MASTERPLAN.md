@@ -186,7 +186,7 @@ Status: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum
 - ✅ Migrasi seluruh tabel (bagian 5)
 - ✅ Model + relasi + helper (label status, format gaji, dsb.)
 - ✅ Seeder akomodasi & kategori
-- ⬜ DemoDataSeeder
+- ✅ DemoDataSeeder
 
 ### Fase 2 — Auth, layout & aksesibilitas
 - ⬜ Register (pilih peran; perusahaan sekaligus mengisi nama perusahaan) + login + logout
@@ -195,9 +195,9 @@ Status: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum
 - ✅ Partial `form-errors`, `status-badge`, `pagination` + halaman referensi komponen `/ui-kit`
 
 ### Fase 3 — Pelamar
-- ⬜ Daftar lowongan + filter + pagination
-- ⬜ Detail lowongan + form lamar (upload CV)
-- ⬜ Dashboard status lamaran + tarik lamaran
+- ✅ Daftar lowongan + filter + pagination
+- ✅ Detail lowongan + form lamar (upload CV)
+- ✅ Dashboard status lamaran + tarik lamaran
 - ⬜ Edit profil + kebutuhan akomodasi + privasi
 - ⬜ CRUD pengalaman
 - ⬜ CRUD pendidikan
