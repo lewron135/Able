@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Halaman Masuk & Daftar (Rizki)
+   File terpisah dari app.css supaya tidak bentrok saat merge.
+   Dipanggil lewat @push('styles') di resources/views/auth/*.blade.php.
+   Memakai variabel warna dari app.css, jadi ikut berubah di mode kontras tinggi.
+   ========================================================================== */
+
+.auth {
+    position: relative;
+    padding-block: 1rem 2rem;
+}
+
+/* Lingkaran pastel dekoratif di samping kartu (statis, disembunyikan dari pembaca layar).
+   Hanya tampil di layar lebar; di HP dan mode kontras tinggi disembunyikan agar tidak mengganggu. */
+.auth__decor { position: absolute; inset: 0; pointer-events: none; }
+.auth__decor span { position: absolute; border-radius: 50%; }
+.auth__decor span:nth-child(1) { width: 18rem; height: 18rem; left: 2%; top: 6rem; background: var(--peach); }
+.auth__decor span:nth-child(2) { width: 14rem; height: 14rem; right: 4%; top: 1rem; background: var(--mint); }
+.auth__decor span:nth-child(3) { width: 9rem; height: 9rem; right: 12%; bottom: 3rem; background: var(--lavender); }
+@media (max-width: 1100px) { .auth__decor { display: none; } }
+html[data-contrast="high"] .auth__decor { display: none; }
+
+.auth__card {
+    position: relative;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: 2.5rem;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+@media (max-width: 560px) {
+    .auth__card { padding: 1.5rem; }
+}
+
+.auth__head { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.auth__head h1 { margin: 0; }
+.auth__head p { margin: .5rem 0 0; color: var(--muted); font-size: 1.125rem; }
+.auth__logo {
+    width: 4rem; height: 4rem;
+    border-radius: var(--radius-inner);
+    background: var(--yellow);
+    color: #111318;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; font-weight: 700;
+}
+
+/* Kotak keterangan (mis. "Info disabilitas tidak wajib diisi") */
+.auth__note {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem;
+    border-radius: var(--radius-input);
+    background: var(--subtle);
+    line-height: 1.5;
+}
+.auth__note svg { flex: none; margin-top: .125rem; }
+html[data-contrast="high"] .auth__note { border: 1px solid #FFFF00; }
+
+.auth__divider { height: 2px; background: var(--line-soft); border: 0; margin: 0; }
+.auth__alt { display: flex; flex-direction: column; gap: 1rem; }
+.auth__alt p { margin: 0; font-weight: 700; }
+.auth__help { margin: 0; color: var(--muted); }
+
+/* Kolom password + tombol Tampilkan/Sembunyikan */
+.pw-field { position: relative; }
+.pw-field .input { padding-right: 9rem; }
+.pw-toggle {
+    position: absolute; right: .375rem; top: 50%; transform: translateY(-50%);
+    min-height: 2.5rem; padding: 0 .875rem;
+    display: inline-flex; align-items: center; gap: .375rem;
+    border: 0; border-radius: var(--radius-pill);
+    background: var(--subtle); color: var(--ink);
+    font: inherit; font-size: .9375rem; font-weight: 700;
+    cursor: pointer;
+}
+.pw-toggle[hidden] { display: none; }
+html[data-contrast="high"] .pw-toggle { border: 1px solid #FFFF00; }
+
+/* Checklist syarat password (status ditulis dengan teks, bukan warna saja) */
+.pw-rules { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.pw-rules li { display: flex; align-items: center; gap: .5rem; }
+.pw-rules__dot {
+    width: 1.375rem; height: 1.375rem; flex: none; box-sizing: border-box;
+    border: 2px solid var(--input-line); border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: .8125rem; font-weight: 700;
+}
+.pw-rules li[data-ok="true"] .pw-rules__dot { border-color: var(--success-ink); background: var(--mint); color: var(--success-ink); }
+.pw-rules__status { color: var(--muted); }
+.pw-rules li[data-ok="true"] .pw-rules__status { color: var(--success-ink); font-weight: 700; }
+html[data-contrast="high"] .pw-rules li[data-ok="true"] .pw-rules__dot { background: #000; border-color: #FFFF00; color: #FFFF00; }
+html[data-contrast="high"] .pw-rules li[data-ok="true"] .pw-rules__status { color: #FFFF00; }
+
+/* Kartu pilihan peran (Pelamar / Perusahaan) */
+.role-cards { display: flex; flex-direction: column; gap: 1rem; }
+.role-card {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem;
+    border: 2px solid var(--input-line);
+    border-radius: var(--radius-inner);
+    background: var(--surface);
+    cursor: pointer;
+}
+.role-card:hover { border-color: var(--ink); }
+.role-card input { flex: none; width: 1.375rem; height: 1.375rem; margin: 0; accent-color: #111318; }
+.role-card__icon {
+    width: 3rem; height: 3rem; flex: none;
+    border-radius: var(--radius-input);
+    background: var(--subtle); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+}
+.role-card__text { display: flex; flex-direction: column; gap: .125rem; }
+.role-card__title { font-weight: 700; font-size: 1.1875rem; }
+.role-card__badge {
+    display: none; margin-left: auto;
+    padding: .25rem .75rem; border-radius: var(--radius-pill);
+    background: #111318; color: #FFFFFF; font-size: .875rem; font-weight: 700;
+}
+/* Yang dipilih: warna pastel + garis tebal + label "Dipilih" (tidak hanya warna) */
+.role-card:has(input:checked) { border-color: #111318; color: #111318; }
+.role-card--seeker:has(input:checked) { background: var(--peach); }
+.role-card--employer:has(input:checked) { background: var(--mint); }
+.role-card:has(input:checked) .role-card__icon { background: #FFFFFF; color: #111318; }
+.role-card:has(input:checked) .role-card__badge { display: inline-block; }
+.role-card:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+html[data-contrast="high"] .role-card:has(input:checked) { background: #000; color: #FFF; border-color: #FFFF00; }
+html[data-contrast="high"] .role-card:has(input:checked) .role-card__icon { background: #000; color: #FFF; border: 1px solid #FFFF00; }
+html[data-contrast="high"] .role-card:has(input:checked) .role-card__badge { background: #FFFF00; color: #000; }
+html[data-contrast="high"] .role-card input { accent-color: #FFFF00; }
+
+/* Honeypot anti-bot: tidak terlihat dan tidak bisa dijangkau Tab */
+.hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
