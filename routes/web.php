@@ -5,6 +5,10 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\Seeker\DashboardController as SeekerDashboardController;
+use App\Http\Controllers\Seeker\EducationController as SeekerEducationController;
+use App\Http\Controllers\Seeker\ExperienceController as SeekerExperienceController;
+use App\Http\Controllers\Seeker\ProfileController as SeekerProfileController;
+use App\Http\Controllers\Seeker\SkillController as SeekerSkillController;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Route;
 
@@ -55,6 +59,27 @@ Route::middleware(['auth', 'role:seeker'])->group(function () {
     Route::post('/lowongan/{jobListing}/lamar', [ApplicationController::class, 'store'])->name('applications.store');
     Route::get('/pelamar/dashboard', [SeekerDashboardController::class, 'index'])->name('seeker.dashboard');
     Route::delete('/pelamar/lamaran/{application}', [ApplicationController::class, 'destroy'])->name('applications.destroy');
+
+    // Profil pelamar
+    Route::prefix('/pelamar/profil')->name('seeker.')->group(function () {
+        Route::get('/', [SeekerProfileController::class, 'show'])->name('profile.show');
+        Route::get('/ubah', [SeekerProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/ubah', [SeekerProfileController::class, 'update'])->name('profile.update');
+
+        Route::resource('pengalaman', SeekerExperienceController::class)
+            ->parameters(['pengalaman' => 'experience'])
+            ->except(['index', 'show'])
+            ->names('experiences');
+        Route::resource('pendidikan', SeekerEducationController::class)
+            ->parameters(['pendidikan' => 'education'])
+            ->except(['index', 'show'])
+            ->names('educations');
+
+        Route::post('/keahlian', [SeekerSkillController::class, 'store'])->name('skills.store');
+        Route::get('/keahlian/{index}/ubah', [SeekerSkillController::class, 'edit'])->whereNumber('index')->name('skills.edit');
+        Route::put('/keahlian/{index}', [SeekerSkillController::class, 'update'])->whereNumber('index')->name('skills.update');
+        Route::delete('/keahlian/{index}', [SeekerSkillController::class, 'destroy'])->whereNumber('index')->name('skills.destroy');
+    });
 });
 
 Route::middleware('auth')->group(function () {

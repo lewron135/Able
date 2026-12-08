@@ -78,6 +78,32 @@ class User extends Authenticatable
         return $this->belongsToMany(Accommodation::class);
     }
 
+    /**
+     * Kelengkapan profil pelamar.
+     * Mengembalikan ['percent' => int, 'items' => [label => bool]].
+     */
+    public function profileCompletion(): array
+    {
+        $this->loadMissing(['seekerProfile', 'accommodations', 'experiences', 'educations']);
+        $profile = $this->seekerProfile;
+
+        $items = [
+            'Nomor telepon' => filled($this->phone),
+            'Headline / posisi yang dicari' => filled($profile?->headline),
+            'Lokasi' => filled($profile?->location),
+            'Ringkasan diri' => filled($profile?->about),
+            'Keahlian' => filled($profile?->skills),
+            'Pengalaman kerja' => $this->experiences->isNotEmpty(),
+            'Riwayat pendidikan' => $this->educations->isNotEmpty(),
+            'Kebutuhan akomodasi' => $this->accommodations->isNotEmpty(),
+        ];
+
+        return [
+            'percent' => (int) round(count(array_filter($items)) / count($items) * 100),
+            'items' => $items,
+        ];
+    }
+
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
