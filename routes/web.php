@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\Employer\ApplicantController as EmployerApplicantController;
+use App\Http\Controllers\Employer\JobListingController as EmployerJobListingController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\Seeker\DashboardController as SeekerDashboardController;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -58,6 +60,14 @@ Route::middleware('auth')->group(function () {
 // GET      /perusahaan/lowongan/{jobListing}/pelamar   -> employer.applicants
 // PATCH    /perusahaan/lamaran/{application}/status    -> employer.applications.status
 // GET/PUT  /perusahaan/profil                          -> employer.profile.edit / .update
+Route::middleware(['auth', 'role:employer'])->prefix('perusahaan')->name('employer.')->group(function () {
+    Route::resource('lowongan', EmployerJobListingController::class)
+        ->parameters(['lowongan' => 'jobListing'])
+        ->names('jobs')
+        ->except('show');
+    Route::get('/lowongan/{jobListing}/pelamar', [EmployerApplicantController::class, 'index'])->name('applicants');
+    Route::patch('/lamaran/{application}/status', [EmployerApplicantController::class, 'updateStatus'])->name('applications.status');
+});
 
 
 // ===== ADMIN + PROFIL PELAMAR (Ivan) — role:admin / role:seeker ============
