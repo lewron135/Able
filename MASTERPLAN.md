@@ -204,8 +204,8 @@ Status: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum
 
 ### Fase 4 — Perusahaan
 - ⬜ Dashboard perusahaan (ringkasan + daftar lowongan)
-- ⬜ CRUD lowongan + akomodasi
-- ⬜ Daftar pelamar + unduh CV + ubah status
+- ✅ CRUD lowongan + akomodasi
+- ✅ Daftar pelamar + unduh CV + ubah status
 - ⬜ Edit profil perusahaan
 
 > 🎯 **Target ±70%: Fase 0–4 selesai, kecuali CRUD pendidikan dan edit profil perusahaan.**
