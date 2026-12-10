@@ -3,6 +3,8 @@
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Employer\ApplicantController as EmployerApplicantController;
 use App\Http\Controllers\Employer\JobListingController as EmployerJobListingController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\Seeker\DashboardController as SeekerDashboardController;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -37,6 +39,14 @@ Route::get('/ui-kit', function () {
 // GET/POST /masuk   -> login
 // GET/POST /daftar  -> register (pilih peran: pelamar / perusahaan)
 // POST     /keluar  -> logout
+Route::middleware('guest')->group(function () {
+    Route::get('/masuk', [LoginController::class, 'create'])->name('login');
+    Route::post('/masuk', [LoginController::class, 'store']);
+    Route::get('/daftar', [RegisterController::class, 'create'])->name('register');
+    Route::post('/daftar', [RegisterController::class, 'store']);
+});
+
+Route::post('/keluar', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
 
 // ===== PELAMAR (Josep) — publik + role:seeker ==============================
