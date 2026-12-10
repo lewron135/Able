@@ -62,7 +62,8 @@ class SkillController extends Controller
 
     private function skills(Request $request): array
     {
-        return $request->user()->seekerProfile?->skillList() ?? [];
+        // Baca langsung dari DB (bukan relasi ter-cache) supaya selalu data terbaru.
+        return $request->user()->seekerProfile()->first()?->skillList() ?? [];
     }
 
     private function save(Request $request, array $skills): void

@@ -60,10 +60,10 @@ class SeekerJobFlowTest extends TestCase
         Storage::fake('local');
         $this->seed(DatabaseSeeder::class);
 
-        $seeker = User::where('email', 'rani@setara.test')->firstOrFail();
+        $seeker = User::where('email', 'dimas@setara.test')->firstOrFail();
         $job = JobListing::where('title', 'Data Entry Specialist')->firstOrFail();
 
-        $cvFile = UploadedFile::fake()->create('cv-rani.pdf', 200, 'application/pdf');
+        $cvFile = UploadedFile::fake()->create('cv-dimas.pdf', 200, 'application/pdf');
 
         $this->actingAs($seeker)
             ->post(route('applications.store', $job), [

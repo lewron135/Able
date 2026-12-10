@@ -35,6 +35,7 @@ class User extends Authenticatable
         'password',
         'role',
         'phone',
+        'suspended_at',
     ];
 
     protected $hidden = [
@@ -46,6 +47,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'suspended_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
@@ -126,6 +128,11 @@ class User extends Authenticatable
         return $this->role === self::ROLE_EMPLOYER;
     }
 
+    public function isSuspended(): bool
+    {
+        return $this->suspended_at !== null;
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;
@@ -146,7 +153,7 @@ class User extends Authenticatable
         };
     }
 
-    /** Inisial untuk avatar, mis. "Rani Pratiwi" -> "RP". */
+    /** Inisial untuk avatar, mis. "Dimas Pratama" -> "DP". */
     public function initials(): string
     {
         return initials($this->name);

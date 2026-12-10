@@ -30,6 +30,7 @@
         $menu[] = ['Profil perusahaan', 'employer.profile.edit', ['employer.profile.*']];
     } elseif ($user?->isAdmin()) {
         $menu[] = ['Dashboard', 'admin.dashboard', ['admin.dashboard']];
+        $menu[] = ['Perusahaan', 'admin.companies.index', ['admin.companies.*']];
         $menu[] = ['Pengguna', 'admin.users.index', ['admin.users.*']];
         $menu[] = ['Kategori', 'admin.categories.index', ['admin.categories.*']];
     }

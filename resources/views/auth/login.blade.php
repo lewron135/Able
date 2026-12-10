@@ -84,7 +84,7 @@
             <div class="card__subtle stack stack--sm" style="position: relative; max-width: 34rem; margin: 1.5rem auto 0;">
                 <p class="text-small" style="margin: 0;"><strong>Akun demo (khusus lokal)</strong> — password: <code>password</code></p>
                 <ul class="text-small" style="margin: 0;">
-                    <li>Pelamar: <code>rani@setara.test</code></li>
+                    <li>Pelamar: <code>dimas@setara.test</code></li>
                     <li>Perusahaan: <code>hr@nusantaradigital.test</code></li>
                     <li>Admin: <code>admin@setara.test</code></li>
                 </ul>

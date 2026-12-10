@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\CompanyController as AdminCompanyController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -96,6 +100,28 @@ Route::middleware('auth')->group(function () {
 
 
 // ===== ADMIN + PROFIL PELAMAR (Ivan) — role:admin / role:seeker ============
+Route::middleware(['auth', 'role:admin'])->prefix('/admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    // Verifikasi perusahaan
+    Route::get('/perusahaan', [AdminCompanyController::class, 'index'])->name('companies.index');
+    Route::get('/perusahaan/{company}', [AdminCompanyController::class, 'show'])->name('companies.show');
+    Route::get('/perusahaan/{company}/dokumen', [AdminCompanyController::class, 'document'])->name('companies.document');
+    Route::patch('/perusahaan/{company}/verifikasi', [AdminCompanyController::class, 'verify'])->name('companies.verify');
+    Route::patch('/perusahaan/{company}/tolak', [AdminCompanyController::class, 'reject'])->name('companies.reject');
+
+    // Pengguna
+    Route::get('/pengguna', [AdminUserController::class, 'index'])->name('users.index');
+    Route::get('/pengguna/{user}', [AdminUserController::class, 'show'])->name('users.show');
+    Route::patch('/pengguna/{user}/suspend', [AdminUserController::class, 'toggleSuspend'])->name('users.suspend');
+
+    // Kategori pekerjaan (CRUD)
+    Route::resource('kategori', AdminCategoryController::class)
+        ->parameters(['kategori' => 'category'])
+        ->except(['show'])
+        ->names('categories');
+});
+// (rencana awal)
 // GET        /admin/dashboard                          -> admin.dashboard
 // PATCH      /admin/perusahaan/{company}/verifikasi    -> admin.companies.verify
 // GET/DELETE /admin/pengguna                           -> admin.users.*

@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureRole::class,
         ]);
+
+        // Pengguna yang disuspend admin otomatis dikeluarkan di setiap request.
+        $middleware->appendToGroup('web', \App\Http\Middleware\EnsureNotSuspended::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Error 419 (sesi form kedaluwarsa, mis. halaman dibiarkan terbuka terlalu lama):

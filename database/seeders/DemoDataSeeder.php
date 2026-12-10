@@ -33,11 +33,11 @@ class DemoDataSeeder extends Seeder
             ]
         );
 
-        // 2. Akun Pelamar (Rani Pratiwi)
-        $rani = User::updateOrCreate(
-            ['email' => 'rani@setara.test'],
+        // 2. Akun Pelamar (Dimas Pratama)
+        $dimas = User::updateOrCreate(
+            ['email' => 'dimas@setara.test'],
             [
-                'name' => 'Rani Pratiwi',
+                'name' => 'Dimas Pratama',
                 'password' => $password,
                 'role' => User::ROLE_SEEKER,
                 'phone' => '081234567890',
@@ -45,7 +45,7 @@ class DemoDataSeeder extends Seeder
         );
 
         SeekerProfile::updateOrCreate(
-            ['user_id' => $rani->id],
+            ['user_id' => $dimas->id],
             [
                 'headline' => 'UI/UX Designer & Accessibility Enthusiast',
                 'location' => 'Jakarta Selatan',
@@ -57,7 +57,7 @@ class DemoDataSeeder extends Seeder
         );
 
         Experience::updateOrCreate(
-            ['user_id' => $rani->id, 'title' => 'Junior Product Designer'],
+            ['user_id' => $dimas->id, 'title' => 'Junior Product Designer'],
             [
                 'company_name' => 'Studio Karsa Digital',
                 'start_date' => '2024-02-01',
@@ -67,7 +67,7 @@ class DemoDataSeeder extends Seeder
         );
 
         Education::updateOrCreate(
-            ['user_id' => $rani->id, 'institution' => 'Universitas Nusantara'],
+            ['user_id' => $dimas->id, 'institution' => 'Universitas Nusantara'],
             [
                 'degree' => 'S1',
                 'field_of_study' => 'Desain Komunikasi Visual',
@@ -76,14 +76,14 @@ class DemoDataSeeder extends Seeder
             ]
         );
 
-        // Kebutuhan akomodasi Rani
+        // Kebutuhan akomodasi Dimas
         $accBySlug = Accommodation::pluck('id', 'slug');
-        $raniAccIds = array_values(array_filter([
+        $dimasAccIds = array_values(array_filter([
             $accBySlug['juru-bahasa-isyarat-jbi'] ?? null,
             $accBySlug['caption-saat-rapat'] ?? null,
             $accBySlug['jam-kerja-fleksibel'] ?? null,
         ]));
-        $rani->accommodations()->sync($raniAccIds);
+        $dimas->accommodations()->sync($dimasAccIds);
 
         // 3. Akun Perusahaan & Profil Perusahaan
         // Urutan ID perusahaan disesuaikan dengan JobListing::PASTELS:
@@ -338,8 +338,8 @@ class DemoDataSeeder extends Seeder
             $createdJobs[$jobData['title']] = $job;
         }
 
-        // 5. 2 Lamaran Contoh untuk Rani Pratiwi
-        $demoCvPath = 'cvs/demo-cv-rani-pratiwi.pdf';
+        // 5. 2 Lamaran Contoh untuk Dimas Pratama
+        $demoCvPath = 'cvs/demo-cv-dimas-pratama.pdf';
         if (! Storage::disk('local')->exists($demoCvPath)) {
             Storage::disk('local')->put(
                 $demoCvPath,
@@ -351,11 +351,11 @@ class DemoDataSeeder extends Seeder
             Application::updateOrCreate(
                 [
                     'job_listing_id' => $createdJobs['UI/UX Designer']->id,
-                    'user_id' => $rani->id,
+                    'user_id' => $dimas->id,
                 ],
                 [
                     'cv_path' => $demoCvPath,
-                    'cv_original_name' => 'CV_Rani_Pratiwi_UIUX.pdf',
+                    'cv_original_name' => 'CV_Dimas_Pratama_UIUX.pdf',
                     'cover_letter' => 'Saya memiliki pengalaman 2 tahun merancang antarmuka aplikasi dengan fokus aksesibilitas WCAG 2.1 AA.',
                     'interview_preference' => 'video_jbi',
                     'accommodation_note' => 'Mohon disediakan juru bahasa isyarat (JBI) atau fitur live caption selama sesi wawancara video.',
@@ -369,11 +369,11 @@ class DemoDataSeeder extends Seeder
             Application::updateOrCreate(
                 [
                     'job_listing_id' => $createdJobs['Frontend Developer']->id,
-                    'user_id' => $rani->id,
+                    'user_id' => $dimas->id,
                 ],
                 [
                     'cv_path' => $demoCvPath,
-                    'cv_original_name' => 'CV_Rani_Pratiwi_Frontend.pdf',
+                    'cv_original_name' => 'CV_Dimas_Pratama_Frontend.pdf',
                     'cover_letter' => 'Terbiasa membangun komponen HTML/CSS semantik dan menguji navigasi keyboard.',
                     'interview_preference' => 'text_chat',
                     'accommodation_note' => 'Saya lebih nyaman melakukan sesi tanya-jawab teknis melalui chat tertulis.',
