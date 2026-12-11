@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Employer\ApplicantController as EmployerApplicantController;
+use App\Http\Controllers\Employer\DashboardController as EmployerDashboardController;
 use App\Http\Controllers\Employer\JobListingController as EmployerJobListingController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -100,6 +101,7 @@ Route::middleware('auth')->group(function () {
 // PATCH    /perusahaan/lamaran/{application}/status    -> employer.applications.status
 // GET/PUT  /perusahaan/profil                          -> employer.profile.edit / .update
 Route::middleware(['auth', 'role:employer'])->prefix('perusahaan')->name('employer.')->group(function () {
+    Route::get('/dashboard', [EmployerDashboardController::class, 'index'])->name('dashboard');
     Route::resource('lowongan', EmployerJobListingController::class)
         ->parameters(['lowongan' => 'jobListing'])
         ->names('jobs')
