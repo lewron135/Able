@@ -14,7 +14,8 @@ class JobController extends Controller
     {
         $query = JobListing::query()
             ->with(['company', 'category', 'accommodations'])
-            ->open();
+            ->open()
+            ->fromVerifiedCompany();
 
         // Filter kata kunci (judul lowongan atau nama perusahaan)
         if ($request->filled('q')) {
@@ -90,6 +91,7 @@ class JobController extends Controller
         $accommodations = Accommodation::orderBy('id')->get();
         $categories = Category::orderBy('name')->get();
         $locations = JobListing::open()
+            ->fromVerifiedCompany()
             ->select('location')
             ->distinct()
             ->orderBy('location')
@@ -110,6 +112,8 @@ class JobController extends Controller
     public function show(JobListing $jobListing): View
     {
         $jobListing->load(['company', 'category', 'accommodations']);
+
+        abort_unless($jobListing->canBeViewedBy(auth()->user()), 404);
 
         $existingApplication = null;
         if (auth()->check()) {

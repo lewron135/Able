@@ -86,13 +86,27 @@ class JobListing extends Model
         return $query->where('status', 'open');
     }
 
-    /** Hanya lowongan dari perusahaan terverifikasi (dipakai setelah fitur admin selesai). */
+    /** Hanya lowongan dari perusahaan terverifikasi (dipakai di semua halaman publik). */
     public function scopeFromVerifiedCompany(Builder $query): Builder
     {
         return $query->whereHas('company', fn (Builder $q) => $q->where('is_verified', true));
     }
 
     // ---- Helper ----
+
+    /** Lowongan perusahaan belum terverifikasi hanya boleh dilihat pemilik, admin, dan yang sudah melamar. */
+    public function canBeViewedBy(?User $user): bool
+    {
+        if ($this->company->is_verified) {
+            return true;
+        }
+
+        return $user !== null && (
+            $user->isAdmin()
+            || $this->company->user_id === $user->id
+            || $this->applications()->where('user_id', $user->id)->exists()
+        );
+    }
 
     public function isOpen(): bool
     {

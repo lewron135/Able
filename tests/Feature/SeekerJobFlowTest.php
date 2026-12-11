@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Accommodation;
 use App\Models\Application;
+use App\Models\Company;
 use App\Models\JobListing;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -19,6 +20,8 @@ class SeekerJobFlowTest extends TestCase
     public function test_job_index_displays_seeded_jobs_and_filters(): void
     {
         $this->seed(DatabaseSeeder::class);
+        // Di data demo Lumbung belum terverifikasi; verifikasi supaya lowongannya ikut diuji.
+        Company::where('name', 'Lumbung Commerce')->firstOrFail()->approve();
 
         $this->get(route('jobs.index'))
             ->assertOk()
