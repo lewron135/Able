@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 class LoginController extends Controller
 {
@@ -28,12 +30,24 @@ class LoginController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
+        // Maksimal 5 kali salah per menit untuk satu email dari satu alamat IP.
+        $limiterKey = 'login:'.Str::lower($credentials['email']).'|'.$request->ip();
+
+        if (RateLimiter::tooManyAttempts($limiterKey, 5)) {
+            return back()
+                ->withErrors(['email' => 'Terlalu banyak percobaan. Coba lagi dalam '.RateLimiter::availableIn($limiterKey).' detik.'])
+                ->onlyInput('email');
+        }
+
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+            RateLimiter::hit($limiterKey, 60);
+
             return back()
                 ->withErrors(['email' => 'Email atau password salah.'])
                 ->onlyInput('email');
         }
 
+        RateLimiter::clear($limiterKey);
         $request->session()->regenerate();
 
         $user = Auth::user();

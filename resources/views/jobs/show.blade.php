@@ -24,10 +24,13 @@
         <a class="link" href="{{ route('jobs.index') }}">‹ Kembali ke daftar lowongan</a>
     </div>
 
-    @unless ($job->company->is_verified)
+    @unless ($job->company->isPublic())
         <div class="alert alert--warning" role="status">
             <span class="alert__icon" aria-hidden="true">!</span>
-            <div class="alert__body">Perusahaan ini belum terverifikasi, jadi lowongan belum tampil untuk publik dan belum bisa dilamar.</div>
+            <div class="alert__body">
+                {{ $job->company->is_verified ? 'Akun perusahaan ini sedang dinonaktifkan' : 'Perusahaan ini belum terverifikasi' }},
+                jadi lowongan belum tampil untuk publik dan belum bisa dilamar.
+            </div>
         </div>
     @endunless
 
@@ -72,7 +75,7 @@
 
             <div class="d-flex flex-wrap align-items-center gap-2">
                 @include('partials.save-button', ['job' => $job])
-                @if ($job->isOpen() && $job->company->is_verified)
+                @if ($job->isOpen() && $job->company->isPublic())
                     <a class="btn btn-dark" href="#form-lamar">Lamar sekarang</a>
                 @endif
             </div>
@@ -193,8 +196,8 @@
                             <p class="small text-muted text-center text-break fw-normal mb-0" id="nama-file-cv">{{ $existingApplication->cv_original_name }}</p>
                         @endif
                     </div>
-                @elseif (! $job->company->is_verified)
-                    <p class="text-muted mb-0">Lamaran dibuka setelah perusahaan diverifikasi.</p>
+                @elseif (! $job->company->isPublic())
+                    <p class="text-muted mb-0">Lowongan ini sedang tidak menerima lamaran.</p>
                 @elseif (auth()->check() && ! auth()->user()->isSeeker())
                     <div class="alert alert--info alert-info" role="note">
                         <span class="alert__icon" aria-hidden="true">i</span>

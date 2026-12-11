@@ -17,7 +17,7 @@ class DashboardController extends Controller
             'verified_companies' => Company::verified()->count(),
             'pending_companies' => Company::pending()->count(),
             // Lowongan aktif = berstatus open DAN milik perusahaan terverifikasi
-            'active_jobs' => JobListing::open()->fromVerifiedCompany()->count(),
+            'active_jobs' => JobListing::open()->fromPublicCompany()->count(),
         ];
 
         $pendingCompanies = Company::pending()->with('user')->latest()->take(5)->get();
