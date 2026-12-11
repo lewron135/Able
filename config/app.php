@@ -13,6 +13,9 @@ return [
     |
     */
 
+    // Password akun demo yang dibuat seeder. Wajib diisi di server.
+    'demo_password' => env('DEMO_PASSWORD'),
+
     'name' => env('APP_NAME', 'Able'),
 
     /*
