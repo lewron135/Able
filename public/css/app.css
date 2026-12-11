@@ -249,16 +249,17 @@ html[data-contrast="high"] .site-header { background: #000; border-bottom: 3px s
     text-decoration: none;
     white-space: nowrap;
 }
-.brand__mark {
-    display: inline-grid;
-    place-items: center;
-    width: 36px; height: 36px;
-    border-radius: 10px;
-    background: #FFFFFF;
-    color: #111318;
-    font-size: 1.125rem;
-}
-html[data-contrast="high"] .brand__mark { background: #FFFF00; color: #000; }
+.brand__mark { width: 38px; height: 38px; }
+
+/* Logo */
+.logo-mark { flex: none; }
+.logo-mark__bg { fill: #FFDF4A; }
+.logo-mark__a { stroke: #14151A; }
+html[data-contrast="high"] .logo-mark__bg { fill: #000; stroke: #FFFF00; stroke-width: 3; }
+html[data-contrast="high"] .logo-mark__a { stroke: #FFFF00; }
+.wordmark { font-family: "Lexend", "Atkinson Hyperlegible", sans-serif; font-size: 1.625rem; font-weight: 700; line-height: 1; letter-spacing: -.01em; }
+.wordmark__dot { color: #FFDF4A; }
+html[data-contrast="high"] .wordmark__dot { color: #FFFF00; }
 
 .nav-menu {
     display: flex;

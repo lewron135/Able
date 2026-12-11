@@ -29,14 +29,7 @@
 .auth__head { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 .auth__head h1 { margin: 0; }
 .auth__head p { margin: .5rem 0 0; color: var(--muted); font-size: 1.125rem; }
-.auth__logo {
-    width: 4rem; height: 4rem;
-    border-radius: var(--radius-inner);
-    background: var(--yellow);
-    color: #111318;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2rem; font-weight: 700;
-}
+.auth__logo { width: 4rem; height: 4rem; }
 
 /* Kotak keterangan (mis. "Info disabilitas tidak wajib diisi") */
 .auth__note {
