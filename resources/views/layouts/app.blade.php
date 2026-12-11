@@ -54,9 +54,12 @@
     <title>@hasSection('title')@yield('title') — @endif{{ $appName }}</title>
     <meta name="description" content="@yield('description', 'Portal lowongan kerja inklusif untuk penyandang disabilitas.')">
 
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Lexend:wght@700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     {{-- Sengaja tanpa defer: memasang preferensi kontras/ukuran teks sebelum halaman tergambar --}}
@@ -68,9 +71,9 @@
 
     <header class="site-header">
         <nav class="navbar" aria-label="Menu utama">
-            <a class="brand navbar-brand" href="{{ url('/') }}">
-                <span class="brand__mark" aria-hidden="true">{{ mb_substr(trim($appName, '[] '), 0, 1) }}</span>
-                <span>{{ $appName }}</span>
+            <a class="brand navbar-brand" href="{{ url('/') }}" aria-label="{{ $appName }}">
+                @include('partials.logo-mark', ['class' => 'brand__mark'])
+                <span class="wordmark" aria-hidden="true">{{ mb_strtolower($appName) }}<span class="wordmark__dot">.</span></span>
             </a>
 
             <ul class="nav-menu navbar-nav flex-row">

@@ -10,7 +10,7 @@
     <div class="auth">
         <section class="auth__card" aria-labelledby="judul-masuk">
             <div class="auth__head">
-                <div class="auth__logo" aria-hidden="true">{{ mb_substr(trim(config('app.name'), '[] '), 0, 1) }}</div>
+                @include('partials.logo-mark', ['class' => 'auth__logo'])
                 <div>
                     <h1 id="judul-masuk">Selamat datang kembali</h1>
                     <p>Masuk ke akun {{ config('app.name') }} kamu.</p>

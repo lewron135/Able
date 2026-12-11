@@ -14,7 +14,7 @@
     <div class="auth">
         <section class="auth__card" aria-labelledby="judul-daftar">
             <div class="auth__head">
-                <div class="auth__logo" aria-hidden="true">{{ mb_substr(trim(config('app.name'), '[] '), 0, 1) }}</div>
+                @include('partials.logo-mark', ['class' => 'auth__logo'])
                 <div>
                     <h1 id="judul-daftar">Buat akun {{ config('app.name') }}</h1>
                     <p>Gratis, dan hanya butuh sekitar 2 menit.</p>
