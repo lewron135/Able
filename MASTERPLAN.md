@@ -27,8 +27,8 @@ Dokumen acuan tim untuk membangun Able: apa yang dibuat, bagaimana strukturnya, 
 | Area | Fitur |
 |---|---|
 | Aksesibilitas | Kontras tinggi, ukuran teks, skip link, navigasi keyboard, label screen reader |
-| Pelamar | Daftar/login, profil (data diri, disabilitas opsional, keahlian, pendidikan, pengalaman, kebutuhan akomodasi), cari & filter lowongan, lamar + unggah CV, dashboard status lamaran, tarik lamaran |
-| Perusahaan | Daftar/login + profil perusahaan, CRUD lowongan + akomodasi, daftar pelamar, unduh CV, ubah status lamaran |
+| Pelamar | Daftar/login, profil (data diri, disabilitas opsional, keahlian, pendidikan, pengalaman, kebutuhan akomodasi), cari & filter lowongan (termasuk **jenis disabilitas yang diterima**, tipe kerja, dan akomodasi), lamar + unggah CV, dashboard status lamaran, tarik lamaran |
+| Perusahaan | Daftar/login + profil perusahaan (termasuk alamat & kontak), CRUD lowongan dengan template terstruktur (**tugas inti vs tugas tambahan**, **jenis disabilitas yang diterima**, akomodasi, format wawancara), daftar pelamar, unduh CV, ubah status lamaran |
 | Admin | Verifikasi perusahaan, kelola pengguna, kelola kategori |
 
 ### Di luar scope (opsional jika ada waktu)
@@ -36,6 +36,10 @@ Dokumen acuan tim untuk membangun Able: apa yang dibuat, bagaimana strukturnya, 
 - Notifikasi email.
 - Halaman Komunitas.
 - Rekomendasi otomatis berdasarkan kecocokan akomodasi.
+- **Mode pendamping**: akun pendamping yang terhubung ke profil pelamar dengan persetujuan pemilik akun (temuan survei: 66,7% responden memperkirakan platform dipakai bersama pendamping).
+- Pelatihan soft-skill, bantuan pendamping wawancara, dan testimoni (di laporan ditandai sebagai fase berikutnya, prioritas lebih rendah dari MVP).
+
+> Tiga item opsional di atas masuk bagian **Saran** di laporan (Bab 5). Fitur tambahan dari survei yang akan dikerjakan ada di **Fase 8** (bagian 8).
 
 ---
 
@@ -86,7 +90,8 @@ Setiap halaman baru baru dianggap selesai kalau memenuhi semua poin ini:
 | PATCH | `/perusahaan/lamaran/{application}/status` | `employer.applications.status` | employer (pemilik) |
 | GET | `/admin/dashboard` | `admin.dashboard` | admin |
 | PATCH | `/admin/perusahaan/{company}/verifikasi` | `admin.companies.verify` | admin |
-| GET/DELETE | `/admin/pengguna` | `admin.users.*` | admin |
+| GET | `/admin/pengguna` | `admin.users.index` / `.show` | admin |
+| PATCH | `/admin/pengguna/{user}/suspend` | `admin.users.suspend` | admin |
 | resource | `/admin/kategori` | `admin.categories.*` | admin |
 
 ### 4.3 Controller
@@ -116,28 +121,35 @@ admin/dashboard, admin/users, admin/categories
 
 | Tabel | Kolom penting |
 |---|---|
-| `users` | name, email, password, **role** (seeker/employer/admin), phone |
+| `users` | name, email, password, **role** (seeker/employer/admin), phone, suspended_at |
 | `seeker_profiles` | user_id (unik), headline, location, about, disability_type (nullable), disability_visibility (applied/verified/hidden), skills (teks dipisah koma) |
 | `experiences` | user_id, title, company_name, start_date, end_date (null = masih bekerja), description |
 | `educations` | user_id, institution, degree, field_of_study, start_year, end_year |
-| `companies` | user_id (unik), name, industry, location, website, description, **is_verified**, verified_at |
+| `companies` | user_id (unik), name, industry, location, website, description, **phone**, **address**, **is_verified**, verified_at, verification_status, rejection_reason, legal_registration_number, legal_document_path |
 | `categories` | name, slug |
 | `accommodations` | name, slug, description |
-| `job_listings` | company_id, category_id, title, description, requirements, location, work_type (remote/hybrid/onsite), employment_type (full_time/part_time/contract/internship), salary_min, salary_max, status (open/closed) |
+| `disability_types` | name, slug (daftar jenis disabilitas, selaras dengan survei: fisik/daksa, sensorik netra, sensorik rungu/tuli, mental/psikososial, intelektual/kognitif, perkembangan saraf) |
+| `job_listings` | company_id, category_id, title, description, **responsibilities** (tugas inti), **additional_tasks** (tugas tambahan, opsional), requirements, location, work_type (remote/hybrid/onsite), employment_type (full_time/part_time/contract/internship), salary_min, salary_max, status (open/closed) |
 | `accommodation_job_listing` | job_listing_id, accommodation_id |
+| `disability_type_job_listing` | job_listing_id, disability_type_id (jenis disabilitas yang diterima lowongan) |
 | `accommodation_user` | user_id, accommodation_id |
 | `applications` | job_listing_id, user_id (unik berpasangan), cv_path, cv_original_name, cover_letter, interview_preference (video_jbi/text_chat/in_person), accommodation_note, share_accommodation, **status** (applied/in_review/interview/accepted/rejected) |
+
+> **Catatan:** tabel `disability_types`, pivot `disability_type_job_listing`, serta kolom `responsibilities`, `additional_tasks` (di `job_listings`) dan `phone`, `address` (di `companies`) **belum ada** di migrasi. Semuanya baru ditambahkan di Fase 8. Sampai saat itu, kerjakan fitur lain dengan skema yang sudah ada.
 
 ### Aturan bisnis
 - Satu pelamar hanya bisa melamar **sekali** per lowongan.
 - Lamaran hanya bisa ditarik selama statusnya masih `applied` atau `in_review`.
 - Info disabilitas dan akomodasi pelamar hanya ditampilkan ke perekrut jika `share_accommodation = true` dan visibilitas profil bukan `hidden`.
 - Lowongan berstatus `closed` tidak muncul di pencarian dan tidak bisa dilamar.
-- Setelah fitur admin selesai: lowongan dari perusahaan yang **belum terverifikasi** tidak tampil di halaman publik.
+- **(Berlaku setelah Fase 8)** Setiap lowongan **wajib** memilih minimal 1 jenis disabilitas yang diterima dan minimal 1 akomodasi. Filter "jenis disabilitas" di pencarian memakai logika yang sama dengan filter akomodasi (lowongan harus memenuhi semua yang dicentang).
+- Jenis disabilitas pada lowongan adalah info **kesiapan perusahaan**, bukan data pribadi pelamar. Data disabilitas pelamar tetap mengikuti aturan privasi di atas.
+- Lowongan dari perusahaan yang **belum terverifikasi** tidak tampil di halaman publik dan tidak bisa dilamar. Pemilik, admin, dan pelamar yang sudah melamar tetap bisa membuka detailnya.
 
 ### Seeder
 - `AccommodationSeeder`: 8 akomodasi (ramp kursi roda, toilet disabilitas, JBI, ramah pembaca layar, remote, jam fleksibel, caption saat rapat, meja yang bisa diatur).
 - `CategorySeeder`: 6 kategori.
+- `DisabilityTypeSeeder` (Fase 8): 6 jenis disabilitas (lihat tabel `disability_types`). Lowongan contoh di `DemoDataSeeder` perlu dihubungkan ke jenis ini.
 - `DemoDataSeeder`: akun demo (lihat README), 3 perusahaan, 6 lowongan contoh sesuai desain, dan 1 pelamar dengan 2 lamaran.
 
 ---
@@ -180,7 +192,7 @@ Status: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum
 
 ### Fase 0 — Setup
 - ✅ Project Laravel 12 + repo git
-- ⬜ Push ke GitHub dan undang semua anggota tim
+- ✅ Push ke GitHub dan undang semua anggota tim
 
 ### Fase 1 — Database
 - ✅ Migrasi seluruh tabel (bagian 5)
@@ -190,7 +202,7 @@ Status: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum
 
 ### Fase 2 — Auth, layout & aksesibilitas
 - ✅ Register (pilih peran; perusahaan sekaligus mengisi nama perusahaan) + login + logout
-- ✅ Middleware `role` (alias sudah terdaftar, belum dipakai di route)
+- ✅ Middleware `role` (dipakai di route pelamar, perusahaan, dan admin)
 - ✅ Layout utama, `public/css/app.css` sesuai desain, dan panel aksesibilitas (kontras + ukuran teks, simpan di localStorage)
 - ✅ Partial `form-errors`, `status-badge`, `pagination` + halaman referensi komponen `/ui-kit`
 
@@ -198,23 +210,23 @@ Status: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum
 - ✅ Daftar lowongan + filter + pagination
 - ✅ Detail lowongan + form lamar (upload CV)
 - ✅ Dashboard status lamaran + tarik lamaran
-- ⬜ Edit profil + kebutuhan akomodasi + privasi
-- ⬜ CRUD pengalaman
-- ⬜ CRUD pendidikan
+- ✅ Edit profil + kebutuhan akomodasi + privasi
+- ✅ CRUD pengalaman
+- ✅ CRUD pendidikan
 
 ### Fase 4 — Perusahaan
-- ⬜ Dashboard perusahaan (ringkasan + daftar lowongan)
-- ✅ CRUD lowongan + akomodasi
+- ✅ Dashboard perusahaan (ringkasan + daftar lowongan)
+- ✅ CRUD lowongan + akomodasi (form dengan pratinjau kartu, sesuai Figma "Edit lowongan")
 - ✅ Daftar pelamar + unduh CV + ubah status
-- ⬜ Edit profil perusahaan
+- ✅ Edit profil perusahaan + unggah dokumen legalitas
 
 > 🎯 **Target ±70%: Fase 0–4 selesai, kecuali CRUD pendidikan dan edit profil perusahaan.**
 
 ### Fase 5 — Admin
-- ⬜ Dashboard admin (statistik)
-- ⬜ Verifikasi perusahaan + sembunyikan lowongan dari perusahaan yang belum terverifikasi
-- ⬜ Kelola pengguna
-- ⬜ Kelola kategori
+- ✅ Dashboard admin (statistik)
+- ✅ Verifikasi perusahaan + sembunyikan lowongan dari perusahaan yang belum terverifikasi
+- ✅ Kelola pengguna (nonaktifkan akun, bukan hapus)
+- ✅ Kelola kategori
 
 ### Fase 6 — Polish
 - ⬜ Pesan validasi berbahasa Indonesia (`lang/id`)
@@ -226,6 +238,15 @@ Status: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum
 - ⬜ Uji dengan responden (bagian 7)
 - ⬜ Perbaikan dari hasil uji
 - ⬜ Screenshot + laporan + presentasi
+
+### Fase 8 — Tambahan dari hasil survei (dikerjakan paling akhir, setelah Fase 0–7 beres)
+Fitur ini muncul dari temuan survei di laporan. Jangan dikerjakan sebelum fase lain selesai, supaya tidak mengganggu fitur inti.
+- ⬜ Migrasi: tabel `disability_types` + pivot `disability_type_job_listing`, kolom `responsibilities` & `additional_tasks` di `job_listings`, kolom `phone` & `address` di `companies`
+- ⬜ `DisabilityTypeSeeder` + hubungkan lowongan contoh di `DemoDataSeeder`
+- ⬜ Form lowongan: pilih jenis disabilitas yang diterima (wajib) + tugas inti/tambahan
+- ⬜ Filter jenis disabilitas di pencarian + chip di kartu lowongan
+- ⬜ Detail lowongan: tampilkan tugas inti/tambahan, jenis disabilitas yang diterima, serta alamat & kontak perusahaan
+- ⬜ Profil perusahaan: isian alamat & kontak
 
 ---
 
