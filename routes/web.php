@@ -16,6 +16,7 @@ use App\Http\Controllers\Seeker\DashboardController as SeekerDashboardController
 use App\Http\Controllers\Seeker\EducationController as SeekerEducationController;
 use App\Http\Controllers\Seeker\ExperienceController as SeekerExperienceController;
 use App\Http\Controllers\Seeker\ProfileController as SeekerProfileController;
+use App\Http\Controllers\Seeker\SavedJobController as SeekerSavedJobController;
 use App\Http\Controllers\Seeker\SkillController as SeekerSkillController;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Route;
@@ -67,6 +68,11 @@ Route::middleware(['auth', 'role:seeker'])->group(function () {
     Route::post('/lowongan/{jobListing}/lamar', [ApplicationController::class, 'store'])->name('applications.store');
     Route::get('/pelamar/dashboard', [SeekerDashboardController::class, 'index'])->name('seeker.dashboard');
     Route::delete('/pelamar/lamaran/{application}', [ApplicationController::class, 'destroy'])->name('applications.destroy');
+
+    // Lowongan tersimpan
+    Route::get('/pelamar/tersimpan', [SeekerSavedJobController::class, 'index'])->name('seeker.saved.index');
+    Route::post('/lowongan/{jobListing}/simpan', [SeekerSavedJobController::class, 'store'])->name('seeker.saved.store');
+    Route::delete('/lowongan/{jobListing}/simpan', [SeekerSavedJobController::class, 'destroy'])->name('seeker.saved.destroy');
 
     // Profil pelamar
     Route::prefix('/pelamar/profil')->name('seeker.')->group(function () {

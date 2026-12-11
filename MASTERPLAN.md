@@ -77,6 +77,8 @@ Setiap halaman baru baru dianggap selesai kalau memenuhi semua poin ini:
 | GET/POST | `/daftar` | `register` | Tamu (pilih peran: pelamar / perusahaan) |
 | POST | `/keluar` | `logout` | Login |
 | GET | `/pelamar/dashboard` | `seeker.dashboard` | seeker |
+| GET | `/pelamar/tersimpan` | `seeker.saved.index` | seeker |
+| POST/DELETE | `/lowongan/{jobListing}/simpan` | `seeker.saved.store` / `.destroy` | seeker |
 | GET/PUT | `/pelamar/profil` | `seeker.profile.edit` / `.update` | seeker |
 | POST/DELETE | `/pelamar/profil/pengalaman` | `seeker.experiences.store` / `.destroy` | seeker |
 | POST/DELETE | `/pelamar/profil/pendidikan` | `seeker.educations.store` / `.destroy` | seeker |
@@ -133,6 +135,7 @@ admin/dashboard, admin/users, admin/categories
 | `accommodation_job_listing` | job_listing_id, accommodation_id |
 | `disability_type_job_listing` | job_listing_id, disability_type_id (jenis disabilitas yang diterima lowongan) |
 | `accommodation_user` | user_id, accommodation_id |
+| `saved_jobs` | user_id, job_listing_id (unik berpasangan) |
 | `applications` | job_listing_id, user_id (unik berpasangan), cv_path, cv_original_name, cover_letter, interview_preference (video_jbi/text_chat/in_person), accommodation_note, share_accommodation, **status** (applied/in_review/interview/accepted/rejected) |
 
 > **Catatan:** tabel `disability_types`, pivot `disability_type_job_listing`, serta kolom `responsibilities`, `additional_tasks` (di `job_listings`) dan `phone`, `address` (di `companies`) **belum ada** di migrasi. Semuanya baru ditambahkan di Fase 8. Sampai saat itu, kerjakan fitur lain dengan skema yang sudah ada.
@@ -210,6 +213,7 @@ Status: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum
 - ✅ Daftar lowongan + filter + pagination
 - ✅ Detail lowongan + form lamar (upload CV)
 - ✅ Dashboard status lamaran + tarik lamaran
+- ✅ Simpan lowongan + halaman lowongan tersimpan
 - ✅ Edit profil + kebutuhan akomodasi + privasi
 - ✅ CRUD pengalaman
 - ✅ CRUD pendidikan

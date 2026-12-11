@@ -545,12 +545,12 @@ html[data-contrast="high"] .btn-link { background: #000; color: #FFF; border-col
     background: #FFFFFF;
     cursor: pointer;
 }
-.icon-btn[aria-pressed="true"] { background: #111318; }
-.icon-btn[aria-pressed="true"] img { filter: invert(1); }
+.icon-btn[aria-pressed="true"], .icon-btn.is-saved { background: #111318; }
+.icon-btn[aria-pressed="true"] img, .icon-btn.is-saved img { filter: invert(1); }
 html[data-contrast="high"] .icon-btn { background: #000; border: 2px solid #FFFF00; }
 html[data-contrast="high"] .icon-btn img { filter: invert(1); }
-html[data-contrast="high"] .icon-btn[aria-pressed="true"] { background: #FFFF00; }
-html[data-contrast="high"] .icon-btn[aria-pressed="true"] img { filter: none; }
+html[data-contrast="high"] .icon-btn[aria-pressed="true"], html[data-contrast="high"] .icon-btn.is-saved { background: #FFFF00; }
+html[data-contrast="high"] .icon-btn[aria-pressed="true"] img, html[data-contrast="high"] .icon-btn.is-saved img { filter: none; }
 
 /* Tautan teks berbobot tebal, mis. "Ubah", "Edit" */
 .link { font-weight: 700; color: var(--ink); background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }

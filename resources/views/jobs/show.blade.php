@@ -71,9 +71,7 @@
             </div>
 
             <div class="d-flex flex-wrap align-items-center gap-2">
-                <button type="button" class="btn btn--secondary btn-outline-dark" aria-pressed="false" id="btn-save-job">
-                    Simpan
-                </button>
+                @include('partials.save-button', ['job' => $job])
                 @if ($job->isOpen() && $job->company->is_verified)
                     <a class="btn btn-dark" href="#form-lamar">Lamar sekarang</a>
                 @endif
@@ -338,18 +336,3 @@
         </aside>
     </div>
 @endsection
-
-@push('scripts')
-<script>
-    (function () {
-        var saveBtn = document.getElementById('btn-save-job');
-        if (saveBtn) {
-            saveBtn.addEventListener('click', function () {
-                var saved = saveBtn.getAttribute('aria-pressed') === 'true';
-                saveBtn.setAttribute('aria-pressed', saved ? 'false' : 'true');
-                saveBtn.textContent = saved ? 'Simpan' : 'Tersimpan ✓';
-            });
-        }
-    })();
-</script>
-@endpush

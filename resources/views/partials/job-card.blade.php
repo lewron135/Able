@@ -2,9 +2,7 @@
     <div class="job-card__panel">
         <div class="job-card__top d-flex align-items-center justify-content-between gap-2">
             <span class="job-card__date">{{ $job->created_at->translatedFormat('d M Y') }}</span>
-            <button type="button" class="icon-btn" aria-label="Simpan lowongan {{ $job->title }}" aria-pressed="false" data-bookmark>
-                <img src="{{ asset('img/icons/bookmark.svg') }}" width="18" height="18" alt="">
-            </button>
+            @include('partials.save-button', ['job' => $job, 'iconOnly' => true])
         </div>
 
         <div class="job-card__heading d-flex align-items-start gap-2">
@@ -20,6 +18,9 @@
         <ul class="chips d-flex flex-wrap gap-1 list-unstyled mb-0" aria-label="Jadwal kerja">
             <li class="chip">{{ $job->employmentTypeLabel() }}</li>
             <li class="chip">{{ $job->workTypeLabel() }}</li>
+            @unless ($job->isOpen())
+                <li>@include('partials.status-badge', ['status' => 'closed'])</li>
+            @endunless
         </ul>
 
         @if ($job->accommodations->isNotEmpty())

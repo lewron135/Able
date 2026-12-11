@@ -106,6 +106,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function savedJobs(): BelongsToMany
+    {
+        return $this->belongsToMany(JobListing::class, 'saved_jobs')->withTimestamps();
+    }
+
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
