@@ -124,7 +124,7 @@
                                             </p>
                                         @endif
                                     </div>
-                                    <p class="text-muted text-small mb-0">
+                                    <p class="text-muted text-small text-break mb-0">
                                         CV: {{ $application->cv_original_name ?: 'Dokumen CV' }}
                                         · Info akomodasi profil: {{ $application->share_accommodation ? 'Dibagikan ke perekrut' : 'Tidak dibagikan' }}
                                     </p>
