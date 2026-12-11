@@ -14,13 +14,19 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 use Illuminate\Support\Facades\Storage;
 
 class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
-        $password = Hash::make('password');
+        // Di server, password akun demo wajib diatur sendiri lewat DEMO_PASSWORD.
+        $plain = config('app.demo_password');
+        if (! $plain && app()->isProduction()) {
+            throw new RuntimeException('Isi variabel DEMO_PASSWORD dulu sebelum mengisi data awal di server.');
+        }
+        $password = Hash::make($plain ?: 'password');
 
         // 1. Akun Admin
         User::updateOrCreate(
