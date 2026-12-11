@@ -12,8 +12,6 @@
 
 @section('content')
     <div class="auth">
-        <div class="auth__decor" aria-hidden="true"><span></span><span></span><span></span></div>
-
         <section class="auth__card" aria-labelledby="judul-daftar">
             <div class="auth__head">
                 <div class="auth__logo" aria-hidden="true">{{ mb_substr(trim(config('app.name'), '[] '), 0, 1) }}</div>
