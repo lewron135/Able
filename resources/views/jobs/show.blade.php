@@ -187,9 +187,10 @@
                             <a class="btn btn-dark w-100 btn--block" href="{{ route('seeker.dashboard') }}">Pantau di Lamaran Saya</a>
                         @endif
                         @if (Route::has('applications.cv'))
-                            <a class="btn btn--secondary btn-outline-dark w-100 btn--block" href="{{ route('applications.cv', $existingApplication) }}">
-                                Unduh CV yang dikirim ({{ $existingApplication->cv_original_name }})
+                            <a class="btn btn--secondary btn-outline-dark w-100 btn--block" href="{{ route('applications.cv', $existingApplication) }}" aria-describedby="nama-file-cv">
+                                Unduh CV yang dikirim
                             </a>
+                            <p class="small text-muted text-center text-break fw-normal mb-0" id="nama-file-cv">{{ $existingApplication->cv_original_name }}</p>
                         @endif
                     </div>
                 @elseif (! $job->company->is_verified)
