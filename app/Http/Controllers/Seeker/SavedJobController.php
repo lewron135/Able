@@ -14,7 +14,7 @@ class SavedJobController extends Controller
     {
         // Lowongan yang ditutup tetap tampil; perusahaan yang belum terverifikasi disembunyikan.
         $jobs = $request->user()->savedJobs()
-            ->fromVerifiedCompany()
+            ->fromPublicCompany()
             ->with(['company', 'category', 'accommodations'])
             ->orderByPivot('created_at', 'desc')
             ->paginate(9);

@@ -112,6 +112,12 @@ class Company extends Model
         return $query->where('is_verified', true);
     }
 
+    /** Lowongan boleh tampil ke publik: sudah diverifikasi dan akunnya tidak dinonaktifkan. */
+    public function isPublic(): bool
+    {
+        return $this->is_verified && ! $this->user?->isSuspended();
+    }
+
     public function initials(): string
     {
         return initials($this->name);
