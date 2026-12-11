@@ -208,13 +208,13 @@ html[data-contrast="high"] .icon--dark { filter: invert(1); }
     flex-wrap: wrap;
     align-items: center;
     gap: .75rem;
-    margin-inline: 0;
+    /* Gutter Bootstrap dinolkan lewat variabelnya, supaya padding bawaan tombol/select tidak ikut hilang. */
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
 }
 .row:not(:has(> [class*="col"])) > * {
     width: auto;
     max-width: 100%;
-    padding-inline: 0;
-    margin-top: 0;
 }
 .row--between { justify-content: space-between; }
 
@@ -823,6 +823,13 @@ fieldset.fieldset legend { float: none; width: auto; padding: 0; margin-bottom: 
 .table td .cell-sub { display: block; color: var(--muted); font-size: .875rem; }
 .table .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .table .actions form { margin: 0; }
+/* Dropdown di baris aksi disamakan bentuk dan garisnya dengan tombol di sebelahnya. */
+.table .actions .select {
+    min-height: var(--tap);
+    padding-left: 1.25rem;
+    border-color: var(--ink);
+    border-radius: var(--radius-pill);
+}
 
 /* 12. Tab, menu samping, progress, pagination, empty state ------------------------- */
 .tabs { display: flex; flex-wrap: wrap; gap: .625rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
