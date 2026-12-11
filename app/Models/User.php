@@ -35,6 +35,7 @@ class User extends Authenticatable
         'password',
         'role',
         'phone',
+        'suspended_at',
     ];
 
     protected $hidden = [
@@ -46,6 +47,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'suspended_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
@@ -78,6 +80,32 @@ class User extends Authenticatable
         return $this->belongsToMany(Accommodation::class);
     }
 
+    /**
+     * Kelengkapan profil pelamar.
+     * Mengembalikan ['percent' => int, 'items' => [label => bool]].
+     */
+    public function profileCompletion(): array
+    {
+        $this->loadMissing(['seekerProfile', 'accommodations', 'experiences', 'educations']);
+        $profile = $this->seekerProfile;
+
+        $items = [
+            'Nomor telepon' => filled($this->phone),
+            'Headline / posisi yang dicari' => filled($profile?->headline),
+            'Lokasi' => filled($profile?->location),
+            'Ringkasan diri' => filled($profile?->about),
+            'Keahlian' => filled($profile?->skills),
+            'Pengalaman kerja' => $this->experiences->isNotEmpty(),
+            'Riwayat pendidikan' => $this->educations->isNotEmpty(),
+            'Kebutuhan akomodasi' => $this->accommodations->isNotEmpty(),
+        ];
+
+        return [
+            'percent' => (int) round(count(array_filter($items)) / count($items) * 100),
+            'items' => $items,
+        ];
+    }
+
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
@@ -100,6 +128,11 @@ class User extends Authenticatable
         return $this->role === self::ROLE_EMPLOYER;
     }
 
+    public function isSuspended(): bool
+    {
+        return $this->suspended_at !== null;
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;
@@ -120,7 +153,7 @@ class User extends Authenticatable
         };
     }
 
-    /** Inisial untuk avatar, mis. "Rani Pratiwi" -> "RP". */
+    /** Inisial untuk avatar, mis. "Dimas Pratama" -> "DP". */
     public function initials(): string
     {
         return initials($this->name);

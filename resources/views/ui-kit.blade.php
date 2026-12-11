@@ -273,7 +273,7 @@ Layout: .layout-sidebar (260px + isi), .layout-aside (isi + 340px), .grid-cards,
                 <div class="row g-3">
                     <div class="col-12 col-md-6 field">
                         <label class="form-label label" for="demo_name">Nama lengkap</label>
-                        <input class="form-control input" type="text" id="demo_name" name="demo_name" value="Rani Pratiwi" autocomplete="name">
+                        <input class="form-control input" type="text" id="demo_name" name="demo_name" value="Dimas Pratama" autocomplete="name">
                     </div>
 
                     <div class="col-12 col-md-6 field">
@@ -350,7 +350,7 @@ Class lain: .form-select (.select), .form-control (.textarea), .form-text (.hint
                         <tr><th scope="col">Pelamar</th><th scope="col">Dilamar</th><th scope="col">Status</th><th scope="col">Aksi</th></tr>
                     </thead>
                     <tbody>
-                        @foreach ([['Rani Pratiwi', 'Jakarta', '24 Nov 2026', 'interview'], ['Budi Santoso', 'Depok', '23 Nov 2026', 'in_review'], ['Sari Wulandari', 'Bekasi', '22 Nov 2026', 'applied']] as [$name, $city, $date, $status])
+                        @foreach ([['Dimas Pratama', 'Jakarta', '24 Nov 2026', 'interview'], ['Budi Santoso', 'Depok', '23 Nov 2026', 'in_review'], ['Sari Wulandari', 'Bekasi', '22 Nov 2026', 'applied']] as [$name, $city, $date, $status])
                             <tr>
                                 <td><strong>{{ $name }}</strong><span class="cell-sub">{{ $city }}</span></td>
                                 <td>{{ $date }}</td>
