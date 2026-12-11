@@ -11,7 +11,9 @@
 
     @include('partials.form-errors')
 
-    <form method="POST" novalidate
+    <div class="row g-4 align-items-start">
+    <div class="col-12 col-xl-8">
+    <form method="POST" novalidate data-job-form
           action="{{ $editing ? route('employer.jobs.update', $job) : route('employer.jobs.store') }}"
           class="card d-flex flex-column gap-3">
         @csrf
@@ -132,4 +134,13 @@
             <a class="btn btn--secondary btn-outline-dark" href="{{ route('employer.jobs.index') }}">Batal</a>
         </div>
     </form>
+    </div>
+    <aside class="col-12 col-xl-4">
+        @include('employer.jobs.preview')
+    </aside>
+    </div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/job-preview.js') }}"></script>
+@endpush

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Accommodation;
 use App\Models\Application;
+use App\Models\Company;
 use App\Models\JobListing;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -19,6 +20,8 @@ class SeekerJobFlowTest extends TestCase
     public function test_job_index_displays_seeded_jobs_and_filters(): void
     {
         $this->seed(DatabaseSeeder::class);
+        // Di data demo Lumbung belum terverifikasi; verifikasi supaya lowongannya ikut diuji.
+        Company::where('name', 'Lumbung Commerce')->firstOrFail()->approve();
 
         $this->get(route('jobs.index'))
             ->assertOk()
@@ -53,6 +56,22 @@ class SeekerJobFlowTest extends TestCase
             ->assertSee('Akomodasi yang disediakan')
             ->assertSee('Proses rekrutmen')
             ->assertSee('Lamar mudah');
+    }
+
+    public function test_cv_download_button_keeps_the_filename_outside_its_label(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $application = Application::firstOrFail();
+
+        $html = $this->actingAs($application->user)
+            ->get(route('jobs.show', $application->jobListing))
+            ->assertOk()
+            ->assertSee($application->cv_original_name)
+            ->getContent();
+
+        preg_match('~<a [^>]*href="'.preg_quote(route('applications.cv', $application), '~').'"[^>]*>(.*?)</a>~s', $html, $link);
+
+        $this->assertSame('Unduh CV yang dikirim', trim($link[1]));
     }
 
     public function test_seeker_can_apply_withdraw_and_download_cv(): void

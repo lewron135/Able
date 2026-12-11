@@ -13,6 +13,8 @@ class ApplicationController extends Controller
 {
     public function store(StoreApplicationRequest $request, JobListing $jobListing): RedirectResponse
     {
+        abort_unless($jobListing->company->is_verified, 404);
+
         if (! $jobListing->isOpen()) {
             return back()->with('error', 'Maaf, lowongan ini sudah ditutup dan tidak lagi menerima lamaran.');
         }

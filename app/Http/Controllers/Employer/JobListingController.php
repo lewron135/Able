@@ -30,9 +30,7 @@ class JobListingController extends Controller
 
     public function create(Request $request): View
     {
-        $this->company($request);
-
-        return view('employer.jobs.form', $this->formData(new JobListing()));
+        return view('employer.jobs.form', $this->formData($this->company($request), new JobListing()));
     }
 
     public function store(JobListingRequest $request): RedirectResponse
@@ -51,7 +49,7 @@ class JobListingController extends Controller
     {
         $this->authorizeOwner($request, $jobListing);
 
-        return view('employer.jobs.form', $this->formData($jobListing->load('accommodations')));
+        return view('employer.jobs.form', $this->formData($this->company($request), $jobListing->load('accommodations')));
     }
 
     public function update(JobListingRequest $request, JobListing $jobListing): RedirectResponse
@@ -104,9 +102,10 @@ class JobListingController extends Controller
         );
     }
 
-    private function formData(JobListing $job): array
+    private function formData(Company $company, JobListing $job): array
     {
         return [
+            'company' => $company,
             'job' => $job,
             'categories' => Category::orderBy('name')->get(),
             'accommodations' => Accommodation::orderBy('name')->get(),

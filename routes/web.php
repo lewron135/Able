@@ -6,7 +6,9 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Employer\ApplicantController as EmployerApplicantController;
+use App\Http\Controllers\Employer\DashboardController as EmployerDashboardController;
 use App\Http\Controllers\Employer\JobListingController as EmployerJobListingController;
+use App\Http\Controllers\Employer\ProfileController as EmployerProfileController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\JobController;
@@ -14,6 +16,7 @@ use App\Http\Controllers\Seeker\DashboardController as SeekerDashboardController
 use App\Http\Controllers\Seeker\EducationController as SeekerEducationController;
 use App\Http\Controllers\Seeker\ExperienceController as SeekerExperienceController;
 use App\Http\Controllers\Seeker\ProfileController as SeekerProfileController;
+use App\Http\Controllers\Seeker\SavedJobController as SeekerSavedJobController;
 use App\Http\Controllers\Seeker\SkillController as SeekerSkillController;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Route;
@@ -66,6 +69,11 @@ Route::middleware(['auth', 'role:seeker'])->group(function () {
     Route::get('/pelamar/dashboard', [SeekerDashboardController::class, 'index'])->name('seeker.dashboard');
     Route::delete('/pelamar/lamaran/{application}', [ApplicationController::class, 'destroy'])->name('applications.destroy');
 
+    // Lowongan tersimpan
+    Route::get('/pelamar/tersimpan', [SeekerSavedJobController::class, 'index'])->name('seeker.saved.index');
+    Route::post('/lowongan/{jobListing}/simpan', [SeekerSavedJobController::class, 'store'])->name('seeker.saved.store');
+    Route::delete('/lowongan/{jobListing}/simpan', [SeekerSavedJobController::class, 'destroy'])->name('seeker.saved.destroy');
+
     // Profil pelamar
     Route::prefix('/pelamar/profil')->name('seeker.')->group(function () {
         Route::get('/', [SeekerProfileController::class, 'show'])->name('profile.show');
@@ -100,6 +108,9 @@ Route::middleware('auth')->group(function () {
 // PATCH    /perusahaan/lamaran/{application}/status    -> employer.applications.status
 // GET/PUT  /perusahaan/profil                          -> employer.profile.edit / .update
 Route::middleware(['auth', 'role:employer'])->prefix('perusahaan')->name('employer.')->group(function () {
+    Route::get('/dashboard', [EmployerDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/profil', [EmployerProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [EmployerProfileController::class, 'update'])->name('profile.update');
     Route::resource('lowongan', EmployerJobListingController::class)
         ->parameters(['lowongan' => 'jobListing'])
         ->names('jobs')

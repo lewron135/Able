@@ -23,6 +23,7 @@
     $menu = [['Cari kerja', Route::has('jobs.index') ? 'jobs.index' : 'home', ['home', 'jobs.*']]];
     if ($user?->isSeeker()) {
         $menu[] = ['Lamaran saya', 'seeker.dashboard', ['seeker.dashboard']];
+        $menu[] = ['Tersimpan', 'seeker.saved.index', ['seeker.saved.*']];
         $menu[] = ['Profil', 'seeker.profile.show', ['seeker.profile.*', 'seeker.experiences.*', 'seeker.educations.*', 'seeker.skills.*']];
     } elseif ($user?->isEmployer()) {
         $menu[] = ['Dashboard', 'employer.dashboard', ['employer.dashboard', 'employer.applicants']];

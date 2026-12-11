@@ -221,13 +221,6 @@
                 salaryOutput.textContent = val > 0 ? 'Rp ' + val + ' jt+' : 'Semua gaji';
             });
         }
-
-        document.querySelectorAll('[data-bookmark]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var pressed = btn.getAttribute('aria-pressed') === 'true';
-                btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
-            });
-        });
     })();
 </script>
 @endpush

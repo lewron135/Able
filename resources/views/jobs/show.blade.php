@@ -24,6 +24,13 @@
         <a class="link" href="{{ route('jobs.index') }}">‹ Kembali ke daftar lowongan</a>
     </div>
 
+    @unless ($job->company->is_verified)
+        <div class="alert alert--warning" role="status">
+            <span class="alert__icon" aria-hidden="true">!</span>
+            <div class="alert__body">Perusahaan ini belum terverifikasi, jadi lowongan belum tampil untuk publik dan belum bisa dilamar.</div>
+        </div>
+    @endunless
+
     {{-- Kartu Header Lowongan --}}
     <section class="card mb-4" aria-labelledby="job-title">
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
@@ -64,10 +71,8 @@
             </div>
 
             <div class="d-flex flex-wrap align-items-center gap-2">
-                <button type="button" class="btn btn--secondary btn-outline-dark" aria-pressed="false" id="btn-save-job">
-                    Simpan
-                </button>
-                @if ($job->isOpen())
+                @include('partials.save-button', ['job' => $job])
+                @if ($job->isOpen() && $job->company->is_verified)
                     <a class="btn btn-dark" href="#form-lamar">Lamar sekarang</a>
                 @endif
             </div>
@@ -182,11 +187,14 @@
                             <a class="btn btn-dark w-100 btn--block" href="{{ route('seeker.dashboard') }}">Pantau di Lamaran Saya</a>
                         @endif
                         @if (Route::has('applications.cv'))
-                            <a class="btn btn--secondary btn-outline-dark w-100 btn--block" href="{{ route('applications.cv', $existingApplication) }}">
-                                Unduh CV yang dikirim ({{ $existingApplication->cv_original_name }})
+                            <a class="btn btn--secondary btn-outline-dark w-100 btn--block" href="{{ route('applications.cv', $existingApplication) }}" aria-describedby="nama-file-cv">
+                                Unduh CV yang dikirim
                             </a>
+                            <p class="small text-muted text-center text-break fw-normal mb-0" id="nama-file-cv">{{ $existingApplication->cv_original_name }}</p>
                         @endif
                     </div>
+                @elseif (! $job->company->is_verified)
+                    <p class="text-muted mb-0">Lamaran dibuka setelah perusahaan diverifikasi.</p>
                 @elseif (auth()->check() && ! auth()->user()->isSeeker())
                     <div class="alert alert--info alert-info" role="note">
                         <span class="alert__icon" aria-hidden="true">i</span>
@@ -329,18 +337,3 @@
         </aside>
     </div>
 @endsection
-
-@push('scripts')
-<script>
-    (function () {
-        var saveBtn = document.getElementById('btn-save-job');
-        if (saveBtn) {
-            saveBtn.addEventListener('click', function () {
-                var saved = saveBtn.getAttribute('aria-pressed') === 'true';
-                saveBtn.setAttribute('aria-pressed', saved ? 'false' : 'true');
-                saveBtn.textContent = saved ? 'Simpan' : 'Tersimpan ✓';
-            });
-        }
-    })();
-</script>
-@endpush

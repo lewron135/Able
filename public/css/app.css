@@ -208,13 +208,13 @@ html[data-contrast="high"] .icon--dark { filter: invert(1); }
     flex-wrap: wrap;
     align-items: center;
     gap: .75rem;
-    margin-inline: 0;
+    /* Gutter Bootstrap dinolkan lewat variabelnya, supaya padding bawaan tombol/select tidak ikut hilang. */
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
 }
 .row:not(:has(> [class*="col"])) > * {
     width: auto;
     max-width: 100%;
-    padding-inline: 0;
-    margin-top: 0;
 }
 .row--between { justify-content: space-between; }
 
@@ -545,12 +545,12 @@ html[data-contrast="high"] .btn-link { background: #000; color: #FFF; border-col
     background: #FFFFFF;
     cursor: pointer;
 }
-.icon-btn[aria-pressed="true"] { background: #111318; }
-.icon-btn[aria-pressed="true"] img { filter: invert(1); }
+.icon-btn[aria-pressed="true"], .icon-btn.is-saved { background: #111318; }
+.icon-btn[aria-pressed="true"] img, .icon-btn.is-saved img { filter: invert(1); }
 html[data-contrast="high"] .icon-btn { background: #000; border: 2px solid #FFFF00; }
 html[data-contrast="high"] .icon-btn img { filter: invert(1); }
-html[data-contrast="high"] .icon-btn[aria-pressed="true"] { background: #FFFF00; }
-html[data-contrast="high"] .icon-btn[aria-pressed="true"] img { filter: none; }
+html[data-contrast="high"] .icon-btn[aria-pressed="true"], html[data-contrast="high"] .icon-btn.is-saved { background: #FFFF00; }
+html[data-contrast="high"] .icon-btn[aria-pressed="true"] img, html[data-contrast="high"] .icon-btn.is-saved img { filter: none; }
 
 /* Tautan teks berbobot tebal, mis. "Ubah", "Edit" */
 .link { font-weight: 700; color: var(--ink); background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
@@ -823,6 +823,20 @@ fieldset.fieldset legend { float: none; width: auto; padding: 0; margin-bottom: 
 .table td .cell-sub { display: block; color: var(--muted); font-size: .875rem; }
 .table .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .table .actions form { margin: 0; }
+/* Dropdown di baris aksi disamakan bentuk dan garisnya dengan tombol di sebelahnya. */
+.table .actions .select {
+    min-height: var(--tap);
+    padding-left: 1.25rem;
+    border-color: var(--ink);
+    border-radius: var(--radius-pill);
+}
+/* Dropdown status: cukup satu garis tipis saat dipilih, tanpa cincin tebal. Tetap terlihat untuk keyboard. */
+.table .actions .select:focus,
+.table .actions .select:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: none;
+}
 
 /* 12. Tab, menu samping, progress, pagination, empty state ------------------------- */
 .tabs { display: flex; flex-wrap: wrap; gap: .625rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }

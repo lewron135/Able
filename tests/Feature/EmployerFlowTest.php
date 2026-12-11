@@ -44,7 +44,7 @@ class EmployerFlowTest extends TestCase
 
     public function test_only_employers_can_access(): void
     {
-        $seeker = User::where('email', 'rani@setara.test')->firstOrFail();
+        $seeker = User::where('email', 'dimas@setara.test')->firstOrFail();
 
         $this->actingAs($seeker)->get(route('employer.jobs.index'))->assertForbidden();
     }
@@ -95,7 +95,7 @@ class EmployerFlowTest extends TestCase
         Storage::fake('local');
         Storage::disk('local')->put('cvs/rani.pdf', 'isi cv');
 
-        $seeker = User::where('email', 'rani@setara.test')->firstOrFail();
+        $seeker = User::where('email', 'dimas@setara.test')->firstOrFail();
         $job = $this->company->jobListings()->firstOrFail();
         $application = Application::updateOrCreate(
             ['job_listing_id' => $job->id, 'user_id' => $seeker->id],
@@ -119,7 +119,7 @@ class EmployerFlowTest extends TestCase
 
     public function test_cannot_change_status_or_download_cv_of_other_company(): void
     {
-        $seeker = User::where('email', 'rani@setara.test')->firstOrFail();
+        $seeker = User::where('email', 'dimas@setara.test')->firstOrFail();
         $otherJob = JobListing::where('company_id', '!=', $this->company->id)->firstOrFail();
         $application = Application::updateOrCreate(
             ['job_listing_id' => $otherJob->id, 'user_id' => $seeker->id],
