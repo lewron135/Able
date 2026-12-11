@@ -830,6 +830,13 @@ fieldset.fieldset legend { float: none; width: auto; padding: 0; margin-bottom: 
     border-color: var(--ink);
     border-radius: var(--radius-pill);
 }
+/* Dropdown status: cukup satu garis tipis saat dipilih, tanpa cincin tebal. Tetap terlihat untuk keyboard. */
+.table .actions .select:focus,
+.table .actions .select:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: none;
+}
 
 /* 12. Tab, menu samping, progress, pagination, empty state ------------------------- */
 .tabs { display: flex; flex-wrap: wrap; gap: .625rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
