@@ -8,6 +8,7 @@ use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Employer\ApplicantController as EmployerApplicantController;
 use App\Http\Controllers\Employer\DashboardController as EmployerDashboardController;
 use App\Http\Controllers\Employer\JobListingController as EmployerJobListingController;
+use App\Http\Controllers\Employer\ProfileController as EmployerProfileController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\JobController;
@@ -102,6 +103,8 @@ Route::middleware('auth')->group(function () {
 // GET/PUT  /perusahaan/profil                          -> employer.profile.edit / .update
 Route::middleware(['auth', 'role:employer'])->prefix('perusahaan')->name('employer.')->group(function () {
     Route::get('/dashboard', [EmployerDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/profil', [EmployerProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [EmployerProfileController::class, 'update'])->name('profile.update');
     Route::resource('lowongan', EmployerJobListingController::class)
         ->parameters(['lowongan' => 'jobListing'])
         ->names('jobs')
