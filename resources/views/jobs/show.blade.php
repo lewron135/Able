@@ -21,7 +21,11 @@
 
 @section('content')
     <div class="mb-3">
-        <a class="link" href="{{ route('jobs.index') }}">‹ Kembali ke daftar lowongan</a>
+        @if (auth()->user()?->isEmployer())
+            <a class="link" href="{{ route('employer.jobs.index') }}">‹ Kembali ke lowongan saya</a>
+        @else
+            <a class="link" href="{{ route('jobs.index') }}">‹ Kembali ke daftar lowongan</a>
+        @endif
     </div>
 
     @unless ($job->company->isPublic())

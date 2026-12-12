@@ -15,7 +15,7 @@
                     id="filter-q"
                     name="q"
                     value="{{ request('q') }}"
-                    placeholder="Posisi atau perusahaan (mis. Desainer)"
+                    placeholder="Posisi atau perusahaan"
                 >
             </div>
 

@@ -20,7 +20,9 @@
 
     // Menu utama per peran. Item hanya muncul kalau route-nya sudah dibuat.
     // [label, nama route, pola routeIs untuk menandai menu aktif]
-    $menu = [['Cari kerja', Route::has('jobs.index') ? 'jobs.index' : 'home', ['home', 'jobs.*']]];
+    // Perusahaan tidak mencari kerja, jadi menunya langsung mulai dari dashboard.
+    $menu = $user?->isEmployer() ? [] : [['Cari kerja', Route::has('jobs.index') ? 'jobs.index' : 'home', ['home', 'jobs.*']]];
+    $profileRoute = $user?->isSeeker() ? 'seeker.profile.show' : ($user?->isEmployer() ? 'employer.profile.edit' : null);
     if ($user?->isSeeker()) {
         $menu[] = ['Lamaran saya', 'seeker.dashboard', ['seeker.dashboard']];
         $menu[] = ['Tersimpan', 'seeker.saved.index', ['seeker.saved.*']];
@@ -91,10 +93,17 @@
                 </button>
 
                 @auth
-                    <span class="avatar" title="{{ $user->name }} ({{ $user->roleLabel() }})">
-                        <span aria-hidden="true">{{ $user->initials() }}</span>
-                        <span class="sr-only visually-hidden">Masuk sebagai {{ $user->name }}, {{ $user->roleLabel() }}</span>
-                    </span>
+                    @if ($profileRoute)
+                        <a class="avatar" href="{{ route($profileRoute) }}" title="Buka profil {{ $user->name }}">
+                            <span aria-hidden="true">{{ $user->initials() }}</span>
+                            <span class="sr-only visually-hidden">Buka profil, masuk sebagai {{ $user->name }}, {{ $user->roleLabel() }}</span>
+                        </a>
+                    @else
+                        <span class="avatar" title="{{ $user->name }} ({{ $user->roleLabel() }})">
+                            <span aria-hidden="true">{{ $user->initials() }}</span>
+                            <span class="sr-only visually-hidden">Masuk sebagai {{ $user->name }}, {{ $user->roleLabel() }}</span>
+                        </span>
+                    @endif
                     @if (Route::has('logout'))
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf

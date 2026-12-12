@@ -5,13 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\Accommodation;
 use App\Models\Category;
 use App\Models\JobListing;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class JobController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
+        if ($request->user()?->isEmployer()) {
+            // Teruskan pesan flash (mis. "Selamat datang") ke dashboard.
+            $request->session()->reflash();
+
+            return redirect()->route('employer.dashboard');
+        }
+
         $query = JobListing::query()
             ->with(['company', 'category', 'accommodations'])
             ->open()
