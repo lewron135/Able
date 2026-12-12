@@ -71,7 +71,8 @@ Setiap halaman baru baru dianggap selesai kalau memenuhi semua poin ini:
 
 | Method | URL | Nama route | Akses |
 |---|---|---|---|
-| GET | `/` | `jobs.index` | Publik — daftar & filter lowongan |
+| GET | `/` | `home` | Publik — halaman depan (tentang Able) |
+| GET | `/lowongan` | `jobs.index` | Publik — daftar & filter lowongan |
 | GET | `/lowongan/{jobListing}` | `jobs.show` | Publik — detail lowongan |
 | GET/POST | `/masuk` | `login` | Tamu |
 | GET/POST | `/daftar` | `register` | Tamu (pilih peran: pelamar / perusahaan) |

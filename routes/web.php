@@ -11,6 +11,7 @@ use App\Http\Controllers\Employer\JobListingController as EmployerJobListingCont
 use App\Http\Controllers\Employer\ProfileController as EmployerProfileController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\Seeker\DashboardController as SeekerDashboardController;
 use App\Http\Controllers\Seeker\EducationController as SeekerEducationController;
@@ -61,7 +62,8 @@ Route::post('/keluar', [LoginController::class, 'destroy'])->middleware('auth')-
 
 
 // ===== PELAMAR (Josep) — publik + role:seeker ==============================
-Route::get('/', [JobController::class, 'index'])->name('jobs.index');
+Route::get('/', HomeController::class)->name('home');
+Route::get('/lowongan', [JobController::class, 'index'])->name('jobs.index');
 Route::get('/lowongan/{jobListing}', [JobController::class, 'show'])->name('jobs.show');
 
 Route::middleware(['auth', 'role:seeker'])->group(function () {
