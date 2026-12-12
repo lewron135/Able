@@ -324,6 +324,7 @@ html[data-contrast="high"] .btn-nav--solid { background: #FFFF00; color: #000; }
     font-weight: 700;
     text-decoration: none;
 }
+a.avatar:hover { color: var(--avatar-ink); box-shadow: 0 0 0 2px #FFFFFF; }
 
 /* Sub-header gelap opsional (mis. filter bar di beranda) — isi lewat @section('subheader') */
 .subheader { border-top: 1px solid #2A2E37; }
@@ -376,8 +377,9 @@ html[data-contrast="high"] .a11y-panel :focus-visible { outline-color: #FFFF00; 
 
 .size-btn {
     display: inline-grid; place-items: center;
-    min-width: var(--tap); min-height: var(--tap);
-    padding: 0 .75rem;
+    flex: none;
+    min-width: 56px; min-height: 48px;
+    padding: 0 1rem;
     border: 2px solid #111318;
     border-radius: var(--radius-pill);
     background: #FFFFFF;
@@ -569,12 +571,12 @@ html[data-contrast="high"] .icon-btn[aria-pressed="true"] img, html[data-contras
     color: var(--ink);
     font-size: .875rem;
     line-height: 1.4;
-    white-space: nowrap;
+    max-width: 100%;
 }
 /* Chip akomodasi: latar putih, ikon centang, tebal */
 .chip--accommodation { background: var(--surface); border-color: var(--surface); font-weight: 700; }
 html[data-contrast="high"] .chip--accommodation { border-color: #FFFF00; }
-.chip--accommodation img { width: 14px; height: 14px; }
+.chip--accommodation img { width: 14px; height: 14px; flex: none; }
 .chip--soft { background: var(--subtle); border-color: var(--subtle); font-weight: 700; }
 html[data-contrast="high"] .chip--soft { border-color: #FFFF00; }
 
@@ -759,7 +761,10 @@ html[data-contrast="high"] .job-card__logo { background: #FFFF00; color: #000; }
     background-color: var(--surface);
     color: var(--ink);
     border-color: var(--ink);
-    box-shadow: 0 0 0 6px #111318;
+    /* Cukup satu garis tipis, tanpa cincin tebal. Tetap terlihat untuk pengguna keyboard. */
+    outline: 1px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: none;
 }
 .input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"],
 .form-control.is-invalid, .form-select.is-invalid,
@@ -830,13 +835,6 @@ fieldset.fieldset legend { float: none; width: auto; padding: 0; margin-bottom: 
     padding-left: 1.25rem;
     border-color: var(--ink);
     border-radius: var(--radius-pill);
-}
-/* Dropdown status: cukup satu garis tipis saat dipilih, tanpa cincin tebal. Tetap terlihat untuk keyboard. */
-.table .actions .select:focus,
-.table .actions .select:focus-visible {
-    outline: 1px solid var(--ink);
-    outline-offset: 2px;
-    box-shadow: none;
 }
 
 /* 12. Tab, menu samping, progress, pagination, empty state ------------------------- */
@@ -924,7 +922,8 @@ html[data-contrast="high"] .pagination .page-item.active .page-link { background
     display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch;
 }
 .hero__lead { font-size: 1.25rem; color: var(--muted); }
-.card--dark .hero__lead, .card--dark .text-muted { color: #D1D5DB; }
+.card--dark .hero__lead { color: #D1D5DB; }
+.card--dark .text-muted { color: #FFFFFF !important; }
 html[data-contrast="high"] .card--dark .hero__lead { color: #FFF; }
 
 /* 13. Halaman UI kit & komponen halaman lowongan --------------------------------- */
