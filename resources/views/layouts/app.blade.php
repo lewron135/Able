@@ -21,7 +21,10 @@
     // Menu utama per peran. Item hanya muncul kalau route-nya sudah dibuat.
     // [label, nama route, pola routeIs untuk menandai menu aktif]
     // Perusahaan tidak mencari kerja, jadi menunya langsung mulai dari dashboard.
-    $menu = $user?->isEmployer() ? [] : [['Cari kerja', Route::has('jobs.index') ? 'jobs.index' : 'home', ['home', 'jobs.*']]];
+    $menu = [['Beranda', 'home', ['home']]];
+    if (! $user?->isEmployer()) {
+        $menu[] = ['Cari kerja', 'jobs.index', ['jobs.*']];
+    }
     $profileRoute = $user?->isSeeker() ? 'seeker.profile.show' : ($user?->isEmployer() ? 'employer.profile.edit' : null);
     if ($user?->isSeeker()) {
         $menu[] = ['Lamaran saya', 'seeker.dashboard', ['seeker.dashboard']];

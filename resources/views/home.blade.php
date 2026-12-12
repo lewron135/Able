@@ -1,71 +1,118 @@
 @extends('layouts.app')
 
-@section('title', 'Selamat datang')
+@section('title', 'Tentang Able')
+@section('description', 'Able adalah portal lowongan kerja yang menunjukkan akomodasi tiap tempat kerja untuk penyandang disabilitas.')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
+@endpush
+
+@php
+    $user = auth()->user();
+    // Tombol utama mengikuti siapa yang sedang membuka halaman.
+    [$ctaUrl, $ctaLabel] = match (true) {
+        (bool) $user?->isEmployer() => [route('employer.dashboard'), 'Buka dashboard perusahaan'],
+        (bool) $user?->isAdmin() => [route('admin.dashboard'), 'Buka dashboard admin'],
+        default => [route('jobs.index'), 'Cari lowongan'],
+    };
+@endphp
 
 @section('content')
-    <section class="row g-4 align-items-stretch" aria-labelledby="judul-sambutan">
-        <div class="col-12 col-lg-7">
-            <div class="card card--dark d-flex flex-column gap-3 h-100">
-                <h1 id="judul-sambutan">Kerja layak untuk semua orang.</h1>
-                <p class="hero__lead">
-                    {{ config('app.name') }} menghubungkan penyandang disabilitas dengan perusahaan yang
-                    benar-benar siap mengakomodasi. Setiap lowongan wajib mencantumkan fasilitas aksesibilitasnya.
+    <div class="landing">
+        <section class="card card--dark landing-hero" aria-labelledby="judul-utama">
+            <img class="landing-hero__bg" src="{{ asset('img/landing/tim-kantor.jpg') }}" width="960" height="640"
+                     alt="Tiga rekan kerja berdiskusi di meja kantor; salah satunya menggunakan kursi roda.">
+            <div class="landing-hero__text">
+                <h1 id="judul-utama" lang="en">Anything is possible with Able<span class="landing-dot">.</span></h1>
+                <p class="landing-lead">
+                    Portal lowongan kerja inklusif untuk penyandang disabilitas. Sebelum melamar, kamu sudah tahu
+                    tempat kerja mana yang benar-benar siap mengakomodasi kebutuhanmu.
                 </p>
-                <div class="d-flex flex-wrap gap-2 mt-auto">
-                    @if (Route::has('register'))
-                        <a class="btn btn--sky btn-info btn-lg btn--lg" href="{{ route('register') }}">Daftar sekarang</a>
-                    @endif
-                    <a class="btn btn--sky btn-info btn-lg btn--lg" href="{{ route('ui-kit') }}">Lihat UI kit tim</a>
+                <div class="landing-actions">
+                    <a class="btn btn--sky btn--lg" data-cta="utama" href="{{ $ctaUrl }}">{{ $ctaLabel }}</a>
+                    @guest
+                        <a class="btn landing-btn-light btn--lg" href="{{ route('register') }}">Daftar gratis</a>
+                    @endguest
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="col-12 col-lg-5">
-            <div class="card d-flex flex-column gap-2 h-100">
-                <h2>Akomodasi yang bisa kamu cari</h2>
-                <p class="text-muted">Data dari <code>AccommodationSeeder</code>.</p>
-                <ul class="chips">
-                    @forelse ($accommodations as $accommodation)
-                        <li class="chip chip--soft">
-                            <img class="icon--dark" src="{{ asset('img/icons/check.svg') }}" width="14" height="14" alt="">
-                            {{ $accommodation->name }}
-                        </li>
-                    @empty
-                        <li class="text-muted">Belum ada data. Jalankan <code>php artisan migrate --seed</code>.</li>
-                    @endforelse
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section class="kit-section section-gap" aria-labelledby="judul-untuk-siapa">
-        <h2 id="judul-untuk-siapa">Untuk siapa?</h2>
-        <div class="row row-cols-1 row-cols-md-3 g-3">
-            <div class="col">
-                <article class="stat bg-peach h-100">
-                    <h3>Pelamar</h3>
-                    <p class="mb-0">Cari lowongan sesuai kebutuhan akomodasi, lamar dengan CV, dan pantau statusnya.</p>
+        <section aria-labelledby="judul-kenapa">
+            <h2 id="judul-kenapa">Kenapa Able ada</h2>
+            <p class="landing-intro">
+                Info fasilitas jarang dicantumkan di lowongan, dan proses melamar sering tidak aksesibel.
+                Able menjawab dua hal itu.
+            </p>
+            <div class="grid-cards">
+                <article class="stat bg-peach">
+                    <h3>Akomodasi ditulis terang</h3>
+                    <p class="mb-0">Setiap lowongan wajib mencantumkan akomodasi yang tersedia, dan bisa kamu saring sesuai kebutuhan.</p>
+                </article>
+                <article class="stat bg-mint">
+                    <h3>Perusahaan diverifikasi</h3>
+                    <p class="mb-0">Lowongan baru tampil setelah admin memverifikasi perusahaannya.</p>
+                </article>
+                <article class="stat bg-lavender">
+                    <h3>Kamu yang memegang privasi</h3>
+                    <p class="mb-0">Info disabilitas tidak wajib diisi. Kamu yang memutuskan apakah akan dibagikan ke perekrut.</p>
                 </article>
             </div>
-            <div class="col">
-                <article class="stat bg-mint h-100">
-                    <h3>Perusahaan</h3>
-                    <p class="mb-0">Pasang lowongan beserta fasilitas aksesibilitas, lalu kelola pelamar dengan mudah.</p>
-                </article>
-            </div>
-            <div class="col">
-                <article class="stat bg-lavender h-100">
-                    <h3>Admin</h3>
-                    <p class="mb-0">Verifikasi perusahaan agar hanya lowongan yang valid dan aman yang tampil.</p>
-                </article>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <div class="alert alert--info alert-info" role="note">
-        <span class="alert__icon" aria-hidden="true">i</span>
-        <div class="alert__body">
-            <p>Ini halaman sementara. Halaman daftar lowongan (<code>jobs.index</code>) akan menggantikannya.</p>
-        </div>
-    </div>
+        <section class="card" aria-labelledby="judul-akomodasi">
+            <h2 id="judul-akomodasi">Saring berdasarkan akomodasi</h2>
+            <ul class="chips" aria-label="Akomodasi yang bisa disaring">
+                @foreach ($accommodations as $accommodation)
+                    <li class="chip chip--soft">{{ $accommodation->name }}</li>
+                @endforeach
+            </ul>
+        </section>
+
+        <section class="landing-split" aria-labelledby="judul-pelamar">
+            <figure class="landing-figure">
+                <img src="{{ asset('img/landing/barista.jpg') }}" width="1200" height="800" loading="lazy"
+                     alt="Seorang pekerja bercelemek sedang membersihkan mesin kopi.">
+            </figure>
+            <div>
+                <h2 id="judul-pelamar">Untuk pelamar</h2>
+                <ol class="landing-steps">
+                    <li><strong>Lengkapi profil.</strong> Keahlian, pengalaman, pendidikan, dan kebutuhan akomodasimu.</li>
+                    <li><strong>Cari dan saring.</strong> Berdasarkan posisi, lokasi, tipe kerja, dan akomodasi.</li>
+                    <li><strong>Lamar.</strong> Unggah CV dan pilih format wawancara: video dengan juru bahasa isyarat, chat teks, atau tatap muka.</li>
+                    <li><strong>Pantau.</strong> Lihat status lamaranmu dan simpan lowongan yang menarik.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="judul-perusahaan">
+            <h2 id="judul-perusahaan">Untuk perusahaan</h2>
+            <ol class="landing-steps landing-steps--row">
+                <li><strong>Daftar</strong> dan lengkapi profil perusahaan.</li>
+                <li><strong>Tunggu verifikasi</strong> dari admin Able.</li>
+                <li><strong>Pasang lowongan</strong> beserta akomodasi yang tersedia.</li>
+                <li><strong>Kelola pelamar:</strong> unduh CV dan perbarui status lamaran.</li>
+            </ol>
+        </section>
+
+        <section class="card card--dark" aria-labelledby="judul-akses">
+            <h2 id="judul-akses">Dirancang untuk diakses semua orang</h2>
+            <ul class="landing-access">
+                <li>Mode kontras tinggi</li>
+                <li>Tiga ukuran teks: A, A+, A++</li>
+                <li>Bisa dipakai dengan keyboard</li>
+                <li>Label untuk pembaca layar</li>
+            </ul>
+            <p class="mb-0">Tombol <strong>Aksesibilitas</strong> ada di bagian atas setiap halaman.</p>
+        </section>
+
+        <section class="landing-closing" aria-labelledby="judul-mulai">
+            <h2 id="judul-mulai">Mulai dari sini</h2>
+            <p class="landing-intro">Able mendukung SDG 8: Pekerjaan Layak dan Pertumbuhan Ekonomi.</p>
+            <div class="landing-actions">
+                <a class="btn btn-dark btn--lg" href="{{ $ctaUrl }}">{{ $ctaLabel }}</a>
+                @guest
+                    <a class="btn btn--secondary btn-outline-dark btn--lg" href="{{ route('register') }}">Daftar gratis</a>
+                @endguest
+            </div>
+        </section>    </div>
 @endsection
