@@ -20,8 +20,8 @@
 @section('content')
     <div class="landing">
         <section class="card card--dark landing-hero" aria-labelledby="judul-utama">
-            <img class="landing-hero__bg" src="{{ asset('img/landing/tim-kantor.jpg') }}" width="800" height="450"
-                     alt="Lima rekan kerja tertawa bersama di kantor, salah satunya menggunakan kursi roda.">
+            <img class="landing-hero__bg" src="{{ asset('img/landing/tim-kantor.jpg') }}" width="960" height="640"
+                     alt="Tiga rekan kerja berdiskusi di meja kantor; salah satunya menggunakan kursi roda.">
             <div class="landing-hero__text">
                 <h1 id="judul-utama" lang="en">Anything is possible with Able<span class="landing-dot">.</span></h1>
                 <p class="landing-lead">
@@ -69,13 +69,13 @@
         </section>
 
         <section class="landing-split" aria-labelledby="judul-pelamar">
-            <figure class="landing-half">
+            <figure class="landing-figure">
                 <img src="{{ asset('img/landing/barista.jpg') }}" width="1200" height="800" loading="lazy"
                      alt="Seorang pekerja bercelemek sedang membersihkan mesin kopi.">
             </figure>
             <div>
                 <h2 id="judul-pelamar">Untuk pelamar</h2>
-                <ol class="landing-steps landing-steps--curve">
+                <ol class="landing-steps">
                     <li><strong>Lengkapi profil.</strong> Keahlian, pengalaman, pendidikan, dan kebutuhan akomodasimu.</li>
                     <li><strong>Cari dan saring.</strong> Berdasarkan posisi, lokasi, tipe kerja, dan akomodasi.</li>
                     <li><strong>Lamar.</strong> Unggah CV dan pilih format wawancara: video dengan juru bahasa isyarat, chat teks, atau tatap muka.</li>

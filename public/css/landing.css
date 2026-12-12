@@ -7,12 +7,12 @@
 .landing-intro { max-width: 40rem; color: var(--muted); font-size: 1.125rem; }
 
 /* Hero: foto tim jadi latar, digelapkan supaya teks tetap terbaca (kontras minimal 4.5:1). */
-.landing .landing-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 32rem; }
-.landing-hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.landing .landing-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; min-height: 32rem; }
+.landing-hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: left 20%; }
 .landing-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(17, 19, 24, .8); }
 .landing-hero__text { max-width: 36rem; }
 @media (min-width: 992px) {
-    .landing-hero::after { background: linear-gradient(90deg, rgba(17, 19, 24, .93) 0%, rgba(17, 19, 24, .75) 55%, rgba(17, 19, 24, .3) 100%); }
+    .landing-hero::after { background: linear-gradient(270deg, rgba(17, 19, 24, .93) 0%, rgba(17, 19, 24, .75) 55%, rgba(17, 19, 24, .3) 100%); }
 }
 .landing-hero h1 { color: #FFFFFF; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; margin-bottom: 1.25rem; }
 .landing-dot { color: #FFDF4A; }
@@ -35,16 +35,9 @@
 }
 .landing-steps--row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 
-/* Untuk pelamar: foto setengah lingkaran, langkah 1-4 mengikuti lengkungannya. */
-.landing-split { display: grid; gap: 2rem; align-items: center; }
-.landing-half { margin: 0; width: 100%; max-width: 22rem; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 0 100% 100% 0 / 0 50% 50% 0; }
-.landing-half img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
-.landing-steps--curve li:nth-child(2), .landing-steps--curve li:nth-child(3) { margin-left: 1.25rem; }
-@media (min-width: 768px) {
-    .landing-split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; }
-    .landing-steps--curve { gap: 2rem; }
-    .landing-steps--curve li:nth-child(2), .landing-steps--curve li:nth-child(3) { margin-left: 3.5rem; }
-}
+.landing-figure { margin: 0; }
+.landing-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-inner); }
+.landing-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; align-items: center; }
 
 .landing-access { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
 .landing-access li { padding: .625rem 1.125rem; border: 2px solid #FFDF4A; border-radius: var(--radius-pill); font-weight: 700; }
